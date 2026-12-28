@@ -28,7 +28,7 @@
     <header class="header">
         <div class="inner header-inner">
             <h1 class="logo">
-                <a href="#intro" aria-label="김예은 포트폴리오 2027, 처음으로">
+                <a href="./index.html" aria-label="김예은 포트폴리오 2027, 처음으로">
                     <svg class="logo-mark" viewBox="0 0 42 24" aria-hidden="true">
                         <path d="M2 20C10 20 19 17 19 9.5 19 5.5 16.6 3 13.5 3S8 5.5 8 9.5C8 17 17 20 25 20H40" />
                     </svg>
@@ -68,9 +68,60 @@
             </p>
             <div class="inner intro-bottom">
                 <p class="intro-copy">복잡한 동선은 덜어내고,<br>디자인과 코드로 작동하는 편리함을 만듭니다.</p>
-                <a class="scroll-down" href="#mobo">SCROLL DOWN</a>
+                <a class="scroll-down" href="#index">SCROLL DOWN</a>
                 <p class="intro-name"><strong>웹디자이너 · 퍼블리셔 김예은</strong><br>Web Design · UI/UX · Web Publishing ·
                     Frontend</p>
+            </div>
+        </section>
+
+        <!-- 명함, 목차 -->
+        <section id="index" class="sec gray index">
+            <div class="inner row">
+                <div class="col-5 cards up">
+                    <div class="card-back">
+                        <ol>
+                            <li>기획</li>
+                            <li>디자인</li>
+                            <li>퍼블리싱</li>
+                            <li>운영</li>
+                        </ol>
+                        <p>불편한 곳을 찾아 끝까지 만듭니다</p>
+                    </div>
+                    <div class="card">
+                        <svg class="logo-mark" viewBox="0 0 42 24" aria-hidden="true">
+                            <path d="M2 20C10 20 19 17 19 9.5 19 5.5 16.6 3 13.5 3S8 5.5 8 9.5C8 17 17 20 25 20H40" />
+                        </svg>
+                        <div>
+                            <h2 class="card-name">김예은</h2>
+                            <p class="card-job">웹디자이너 · 퍼블리셔</p>
+                            <button class="card-text copy-mail" type="button"
+                                data-mail="riverhate201@gmail.com">riverhate201@gmail.com</button>
+                        </div>
+                    </div>
+                </div>
+                <ol class="col-7 toc">
+                    <li class="up">
+                        <a href="#mobo">
+                            <img src="./images/mobo/logo-mobo.png" width="640" height="480" alt="모보 로고">
+                            <p><strong>모아보기 mobo</strong>직접 만들고 운영하는 웹툰 스케줄 앱</p>
+                            <p class="toc-num"><strong>996명</strong>활성 사용자</p>
+                        </a>
+                    </li>
+                    <li class="up">
+                        <a href="#mg">
+                            <img src="./images/morningglory/main-full.jpg" width="1100" height="3570" alt="모닝글로리 메인 화면">
+                            <p><strong>모닝글로리</strong>메인부터 결제까지, 반응형 웹 리뉴얼</p>
+                            <p class="toc-num"><strong>4페이지</strong>직접 구현</p>
+                        </a>
+                    </li>
+                    <li class="up">
+                        <a href="#archive">
+                            <img src="./images/archive/pink-cover.jpg" width="1280" height="720" alt="향수 콘셉트 영상의 한 장면">
+                            <p><strong>아카이브</strong>포스터, 리플렛, 영상</p>
+                            <p class="toc-num"><strong>최우수상</strong>교내 포스터 공모전</p>
+                        </a>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -78,179 +129,822 @@
         <section id="mobo" class="project">
 
             <!-- 첫 화면 -->
-            <div class="hero">
+            <div class="hero full">
+                <div class="scene"><img src="./images/life/mobo.webp" width="1920" height="1080"
+                        alt="햇살이 드는 탁자 위에 라이트 모드와 다크 모드의 모보를 켠 휴대폰 두 대가 사선으로 놓인 모습"></div>
                 <div class="inner row">
-                    <div class="col-5">
-                        <p class="hero-num">PROJECT 01</p>
+                    <div class="col-5 up">
+                        <p class="hero-num">PROJECT 01 · 2026년 3월 출시, 지금도 운영 중인 PWA</p>
                         <h2 class="hero-title">모아보기 mobo</h2>
-                        <p class="hero-desc">여러 플랫폼에 흩어진 웹툰의 연재일과 재화를 한 화면에 모아 보는 스케줄 웹앱입니다. 줄여서 ‘모보’라고 불러요.</p>
+                        <p class="hero-desc">웹툰 앱 네 개를 하나로 모은 스케줄 웹앱</p>
+                        <ul class="hero-stats">
+                            <li><strong>996명</strong>활성 사용자</li>
+                            <li><strong>9분 36초</strong>평균 참여 시간</li>
+                            <li><strong>약 20번</strong>1인당 평균 방문</li>
+                        </ul>
+                        <p class="hero-note">누적 세션 2만 회+ · 페이지뷰 3만 회 (2026년 12월 28일 집계)</p>
                         <div class="btns">
                             <a class="btn white" href="https://staging--mobo-demo.netlify.app/" target="_blank"
                                 rel="noopener">모보 열어보기</a>
                             <a class="btn" href="https://github.com/riverhate201-source" target="_blank"
                                 rel="noopener">GitHub</a>
                         </div>
-                        <dl class="hero-info">
-                            <div>
-                                <dt>기간</dt>
-                                <dd>2026년 3월 ~ 현재</dd>
-                            </div>
-                            <div>
-                                <dt>출시</dt>
-                                <dd>2026년 3월, 운영 중</dd>
-                            </div>
-                            <div>
-                                <dt>역할</dt>
-                                <dd>기획 · 디자인 · 프론트엔드</dd>
-                            </div>
-                            <div>
-                                <dt>기술</dt>
-                                <dd>HTML5, CSS3, JS, Figma</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <div class="col-7 phones">
-                        <img src="./images/mobo/phone-home.webp" width="708" height="1320"
-                            alt="모보 첫 화면. 지갑, 요일 탭, 오늘 볼 작품이 위에서부터 놓여 있다">
-                        <img src="./images/mobo/phone-dark.webp" width="708" height="1320" alt="같은 첫 화면을 다크 모드로 바꾼 모습">
-                        <img src="./images/mobo/phone-list.webp" width="708" height="1320" alt="플랫폼별로 나눠 보여주는 작품 목록 화면">
+                        <p class="hero-role">기획 · 디자인 · 프론트엔드<br>HTML5, CSS3, JavaScript, Figma<br>AI 협업 : ChatGPT,
+                            Gemini</p>
                     </div>
                 </div>
             </div>
 
             <div class="project-body">
 
-                <!-- 기획 · 문제 -->
+                <!-- 문제: 밤 10시, 앱 네 개 돌기 -->
+                <div class="sec">
+                    <div class="inner row middle">
+                        <div class="col-7 up left">
+                            <p class="sec-label">문제 1</p>
+                            <p class="big-title">“오늘 올라오는 날 맞나?<br>코인은 남았나?”</p>
+                            <p class="big-desc">밤 10시마다 <span class="mark">웹툰 앱 네 개</span>를 돌아가며 확인했습니다</p>
+                            <ol class="pains">
+                                <li><strong>매일 앱 네 곳 돌기</strong>정리해 둔 표가 있어도 하나씩 들어가 봐야 했습니다</li>
+                                <li><strong>몇 연 몇 휴인지 세기</strong>앱에 휴재 주기 공지가 없어 작가 SNS까지 찾아봐야 했어요</li>
+                                <li><strong>결제 직전에 막히기</strong>오늘 필요한 재화도, 보너스 코인 소멸일도 놓쳤습니다</li>
+                                <li><strong>매번 계산기 켜기</strong>코인백과 월말 지출을 계산하랴 매번 두드리고, 미리 산 회차로 인해 보던 진도가 섞였어요</li>
+                            </ol>
+                        </div>
+                        <div class="col-5 up right">
+                            <div class="tap-phone" role="img"
+                                aria-label="밤 10시 휴대폰에서 레진, 봄툰, 리디, 미블 앱을 차례로 열었다 닫는 모습. 오늘은 정기 휴재일, 잔여 2C 코인 부족, 10일 연재 모레 업로드, 지난주 몇 화까지 봤더라?">
+                                <div class="tap-screen" aria-hidden="true">
+                                    <!-- 홈 화면 -->
+                                    <div class="tap-home">
+                                        <p class="tap-clock"><strong>22:00</strong>웹툰 확인할 시간</p>
+                                        <ul class="tap-apps">
+                                            <li style="--c: #A65B60" data-top="오늘은" data-msg="정기 휴재일"><i>레</i>레진</li>
+                                            <li style="--c: #AA6485" data-top="잔여 2C" data-msg="코인 부족"><i>봄</i>봄툰</li>
+                                            <li style="--c: #527C9F" data-top="10일 연재" data-msg="모레 업로드"><i>리</i>리디</li>
+                                            <li style="--c: #64769F" data-top="지난주" data-msg="몇 화까지 봤더라?"><i>미</i>미블
+                                            </li>
+                                        </ul>
+                                        <ul class="tap-dock">
+                                            <li><svg viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" />
+                                                </svg></li>
+                                            <li><svg viewBox="0 0 24 24">
+                                                    <path d="M4 5h16v11H11l-5 4v-4H4z" />
+                                                </svg></li>
+                                            <li><svg viewBox="0 0 24 24">
+                                                    <circle cx="12" cy="12" r="9" />
+                                                    <path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" />
+                                                </svg></li>
+                                            <li><svg viewBox="0 0 24 24">
+                                                    <path d="M3 7h4l2-3h6l2 3h4v13H3z" />
+                                                    <circle cx="12" cy="13" r="4" />
+                                                </svg></li>
+                                        </ul>
+                                    </div>
+                                    <!-- 앱을 누르면 열리는 창 -->
+                                    <div class="tap-window">
+                                        <p class="tap-name">레진</p>
+                                        <ul class="tap-list">
+                                            <li></li>
+                                            <li></li>
+                                            <li></li>
+                                            <li></li>
+                                            <li></li>
+                                            <li></li>
+                                        </ul>
+                                        <p class="tap-msg"><span>오늘은</span><strong>정기 휴재일</strong></p>
+                                        <p class="tap-cover">레</p>
+                                    </div>
+                                    <p class="tap-bar"><span>22:00</span><i></i></p>
+                                    <span class="tap-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 문제: 제각각인 연재 주기 (메모장 표가 쌓일수록 어지러워지는 사람) -->
+                <div class="sec gray dizzy" data-step="1">
+                    <div class="dizzy-sheets" aria-hidden="true">
+                        <div class="dizzy-col">
+                            <table>
+                                <caption><b>레진</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>달빛 우체국</td>
+                                    <td>화</td>
+                                    <td>1화</td>
+                                </tr>
+                                <tr>
+                                    <td>고양이 세무사</td>
+                                    <td>화</td>
+                                    <td>23화?</td>
+                                </tr>
+                                <tr>
+                                    <td>옥상 천문대</td>
+                                    <td><s>수</s> 화</td>
+                                    <td>휴재</td>
+                                </tr>
+                                <tr>
+                                    <td>다정한 순간</td>
+                                    <td>금</td>
+                                    <td>8화</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>미블</b>10일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>날짜</th>
+                                    <th>머니</th>
+                                </tr>
+                                <tr>
+                                    <td>겨울 정류장</td>
+                                    <td>1 · 11 · 21</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>초록 지붕 약국</td>
+                                    <td><s>3 · 13</s> 확인</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>별 수리공</td>
+                                    <td>8 · 18 · 28</td>
+                                    <td>500원</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>전체</b>남은 코인</caption>
+                                <tr>
+                                    <th>플랫폼</th>
+                                    <th>잔액</th>
+                                    <th>소멸</th>
+                                </tr>
+                                <tr>
+                                    <td>레진</td>
+                                    <td>32 C</td>
+                                    <td>9일 뒤</td>
+                                </tr>
+                                <tr>
+                                    <td>봄툰</td>
+                                    <td><s>5</s> 2 C</td>
+                                    <td>없음</td>
+                                </tr>
+                                <tr>
+                                    <td>리디</td>
+                                    <td>1,200원</td>
+                                    <td>월말?</td>
+                                </tr>
+                                <tr>
+                                    <td>미블</td>
+                                    <td>0원</td>
+                                    <td>없음</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="dizzy-col">
+                            <table>
+                                <caption><b>봄툰</b>격주 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>다음 날짜</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>도서관의 유령</td>
+                                    <td><s>4/5</s> 4/12</td>
+                                    <td>15화</td>
+                                </tr>
+                                <tr>
+                                    <td>우리의 계절</td>
+                                    <td>4/19?</td>
+                                    <td>31화</td>
+                                </tr>
+                                <tr>
+                                    <td>새벽의 온도</td>
+                                    <td>휴재</td>
+                                    <td>7화</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>전체</b>휴재 정리</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>쉬는 주</th>
+                                    <th>복귀</th>
+                                </tr>
+                                <tr>
+                                    <td>옥상 천문대</td>
+                                    <td>4연 1휴</td>
+                                    <td>미정</td>
+                                </tr>
+                                <tr>
+                                    <td>새벽의 온도</td>
+                                    <td>장기 휴재</td>
+                                    <td>봄?</td>
+                                </tr>
+                                <tr>
+                                    <td>오후의 온실</td>
+                                    <td>3연 1휴</td>
+                                    <td>다음 주</td>
+                                </tr>
+                                <tr>
+                                    <td>파도 상담소</td>
+                                    <td>월말 휴재</td>
+                                    <td>5/2</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>리디</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>캐시</th>
+                                </tr>
+                                <tr>
+                                    <td>마법사의 세탁소</td>
+                                    <td>화</td>
+                                    <td>600원</td>
+                                </tr>
+                                <tr>
+                                    <td>비 오는 날의 서점</td>
+                                    <td>목</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>파도 상담소</td>
+                                    <td><s>토</s> 일</td>
+                                    <td>600원</td>
+                                </tr>
+                                <tr>
+                                    <td>종이비행기</td>
+                                    <td>월</td>
+                                    <td>?</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="dizzy-col">
+                            <table>
+                                <caption><b>레진</b>10일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>날짜</th>
+                                    <th>쉬는 주</th>
+                                </tr>
+                                <tr>
+                                    <td>새벽 세 시 편의점</td>
+                                    <td>2 · 12 · 22</td>
+                                    <td>?</td>
+                                </tr>
+                                <tr>
+                                    <td>오후의 온실</td>
+                                    <td>5 · 15 · 25</td>
+                                    <td>4연 1휴</td>
+                                </tr>
+                                <tr>
+                                    <td>느린 우편함</td>
+                                    <td>10 · 20 · 30</td>
+                                    <td>없음</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>봄툰</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>구름 세탁소</td>
+                                    <td>월</td>
+                                    <td>44화</td>
+                                </tr>
+                                <tr>
+                                    <td>작은 섬 우체부</td>
+                                    <td><s>화</s> 수</td>
+                                    <td>9화</td>
+                                </tr>
+                                <tr>
+                                    <td>밤의 문구점</td>
+                                    <td>금</td>
+                                    <td>미리 삼</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>레진</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>달빛 우체국</td>
+                                    <td>화</td>
+                                    <td>1화</td>
+                                </tr>
+                                <tr>
+                                    <td>고양이 세무사</td>
+                                    <td>화</td>
+                                    <td>23화?</td>
+                                </tr>
+                                <tr>
+                                    <td>옥상 천문대</td>
+                                    <td><s>수</s> 화</td>
+                                    <td>휴재</td>
+                                </tr>
+                                <tr>
+                                    <td>다정한 순간</td>
+                                    <td>금</td>
+                                    <td>8화</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="dizzy-col">
+                            <table>
+                                <caption><b>리디</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>캐시</th>
+                                </tr>
+                                <tr>
+                                    <td>마법사의 세탁소</td>
+                                    <td>화</td>
+                                    <td>600원</td>
+                                </tr>
+                                <tr>
+                                    <td>비 오는 날의 서점</td>
+                                    <td>목</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>파도 상담소</td>
+                                    <td><s>토</s> 일</td>
+                                    <td>600원</td>
+                                </tr>
+                                <tr>
+                                    <td>종이비행기</td>
+                                    <td>월</td>
+                                    <td>?</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>전체</b>남은 코인</caption>
+                                <tr>
+                                    <th>플랫폼</th>
+                                    <th>잔액</th>
+                                    <th>소멸</th>
+                                </tr>
+                                <tr>
+                                    <td>레진</td>
+                                    <td>32 C</td>
+                                    <td>9일 뒤</td>
+                                </tr>
+                                <tr>
+                                    <td>봄툰</td>
+                                    <td><s>5</s> 2 C</td>
+                                    <td>없음</td>
+                                </tr>
+                                <tr>
+                                    <td>리디</td>
+                                    <td>1,200원</td>
+                                    <td>월말?</td>
+                                </tr>
+                                <tr>
+                                    <td>미블</td>
+                                    <td>0원</td>
+                                    <td>없음</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>봄툰</b>격주 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>다음 날짜</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>도서관의 유령</td>
+                                    <td><s>4/5</s> 4/12</td>
+                                    <td>15화</td>
+                                </tr>
+                                <tr>
+                                    <td>우리의 계절</td>
+                                    <td>4/19?</td>
+                                    <td>31화</td>
+                                </tr>
+                                <tr>
+                                    <td>새벽의 온도</td>
+                                    <td>휴재</td>
+                                    <td>7화</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="dizzy-col">
+                            <table>
+                                <caption><b>전체</b>휴재 정리</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>쉬는 주</th>
+                                    <th>복귀</th>
+                                </tr>
+                                <tr>
+                                    <td>옥상 천문대</td>
+                                    <td>4연 1휴</td>
+                                    <td>미정</td>
+                                </tr>
+                                <tr>
+                                    <td>새벽의 온도</td>
+                                    <td>장기 휴재</td>
+                                    <td>봄?</td>
+                                </tr>
+                                <tr>
+                                    <td>오후의 온실</td>
+                                    <td>3연 1휴</td>
+                                    <td>다음 주</td>
+                                </tr>
+                                <tr>
+                                    <td>파도 상담소</td>
+                                    <td>월말 휴재</td>
+                                    <td>5/2</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>레진</b>10일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>날짜</th>
+                                    <th>쉬는 주</th>
+                                </tr>
+                                <tr>
+                                    <td>새벽 세 시 편의점</td>
+                                    <td>2 · 12 · 22</td>
+                                    <td>?</td>
+                                </tr>
+                                <tr>
+                                    <td>오후의 온실</td>
+                                    <td>5 · 15 · 25</td>
+                                    <td>4연 1휴</td>
+                                </tr>
+                                <tr>
+                                    <td>느린 우편함</td>
+                                    <td>10 · 20 · 30</td>
+                                    <td>없음</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>미블</b>10일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>날짜</th>
+                                    <th>머니</th>
+                                </tr>
+                                <tr>
+                                    <td>겨울 정류장</td>
+                                    <td>1 · 11 · 21</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>초록 지붕 약국</td>
+                                    <td><s>3 · 13</s> 확인</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>별 수리공</td>
+                                    <td>8 · 18 · 28</td>
+                                    <td>500원</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="dizzy-col">
+                            <table>
+                                <caption><b>봄툰</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>구름 세탁소</td>
+                                    <td>월</td>
+                                    <td>44화</td>
+                                </tr>
+                                <tr>
+                                    <td>작은 섬 우체부</td>
+                                    <td><s>화</s> 수</td>
+                                    <td>9화</td>
+                                </tr>
+                                <tr>
+                                    <td>밤의 문구점</td>
+                                    <td>금</td>
+                                    <td>미리 삼</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>레진</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>본 화</th>
+                                </tr>
+                                <tr>
+                                    <td>달빛 우체국</td>
+                                    <td>화</td>
+                                    <td>1화</td>
+                                </tr>
+                                <tr>
+                                    <td>고양이 세무사</td>
+                                    <td>화</td>
+                                    <td>23화?</td>
+                                </tr>
+                                <tr>
+                                    <td>옥상 천문대</td>
+                                    <td><s>수</s> 화</td>
+                                    <td>휴재</td>
+                                </tr>
+                                <tr>
+                                    <td>다정한 순간</td>
+                                    <td>금</td>
+                                    <td>8화</td>
+                                </tr>
+                            </table>
+                            <table>
+                                <caption><b>리디</b>요일 연재</caption>
+                                <tr>
+                                    <th>작품</th>
+                                    <th>연재일</th>
+                                    <th>캐시</th>
+                                </tr>
+                                <tr>
+                                    <td>마법사의 세탁소</td>
+                                    <td>화</td>
+                                    <td>600원</td>
+                                </tr>
+                                <tr>
+                                    <td>비 오는 날의 서점</td>
+                                    <td>목</td>
+                                    <td>500원</td>
+                                </tr>
+                                <tr>
+                                    <td>파도 상담소</td>
+                                    <td><s>토</s> 일</td>
+                                    <td>600원</td>
+                                </tr>
+                                <tr>
+                                    <td>종이비행기</td>
+                                    <td>월</td>
+                                    <td>?</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="inner">
+                        <div class="up">
+                            <p class="sec-label">문제 2</p>
+                            <p class="big-title">“이번 주가 쉬는 주였나, 아닌가?”</p>
+                            <p class="big-desc">작품마다 연재 주기가 달라서, <span class="mark">메모장에 표까지 만들어도</span> 외울 수가 없었습니다</p>
+                        </div>
+                    </div>
+                    <svg class="dizzy-man" viewBox="0 0 520 540" role="img"
+                        aria-label="휴대폰을 보던 사람이 점점 걱정하다가 눈이 빙글빙글 돌며 어지러워하는 그림">
+                        <!-- 머리 뒤를 지나는 말 (머리보다 먼저 그려서 가려짐) -->
+                        <g class="man-orbit" font-size="24" font-weight="800" text-anchor="middle">
+                            <g>
+                                <rect x="-40" y="-20" width="80" height="40" rx="20" fill="#12235A" /><text y="9"
+                                    fill="#fff">10일?</text>
+                                <animateMotion dur="7s" begin="0s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="visible;hidden" calcMode="discrete" dur="7s"
+                                    begin="0s" repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <rect x="-40" y="-20" width="80" height="40" rx="20" fill="#fff" /><text y="9"
+                                    fill="#12235A">격주?</text>
+                                <animateMotion dur="7s" begin="-1.75s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="visible;hidden" calcMode="discrete" dur="7s"
+                                    begin="-1.75s" repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <rect x="-40" y="-20" width="80" height="40" rx="20" fill="#12235A" /><text y="9"
+                                    fill="#fff">휴재?</text>
+                                <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="visible;hidden" calcMode="discrete" dur="7s"
+                                    begin="-3.5s" repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <rect x="-42" y="-20" width="84" height="40" rx="20" fill="#fff" /><text y="9"
+                                    fill="#12235A">몇 화?</text>
+                                <animateMotion dur="7s" begin="-5.25s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="visible;hidden" calcMode="discrete" dur="7s"
+                                    begin="-5.25s" repeatCount="indefinite" />
+                            </g>
+                        </g>
+                        <g class="man-head">
+                            <path fill="#262B45"
+                                d="M132 214C118 96 184 40 262 40S404 98 390 216C396 268 392 306 374 326H148C130 306 126 266 132 214Z" />
+                            <path fill="#F6BFA8" d="M228 288H294V356C294 376 228 376 228 356Z" />
+                            <ellipse cx="156" cy="222" rx="17" ry="23" fill="#F6BFA8" />
+                            <ellipse cx="366" cy="222" rx="17" ry="23" fill="#F6BFA8" />
+                            <path fill="#FFD8C4"
+                                d="M160 186C160 130 204 104 261 104S362 130 362 186V228C362 288 318 326 261 326S160 288 160 228Z" />
+                            <path fill="#262B45"
+                                d="M150 206C146 132 190 84 262 84S378 132 372 206C360 190 352 172 348 152C322 166 286 168 262 146C240 166 200 168 176 158C172 176 164 192 150 206Z" />
+                            <path fill="none" stroke="#363D60" stroke-width="6" stroke-linecap="round"
+                                d="M216 66C236 58 262 56 284 60" />
+                            <ellipse class="man-cheek" cx="192" cy="262" rx="19" ry="11" fill="#FF9E8C" />
+                            <ellipse class="man-cheek" cx="330" cy="262" rx="19" ry="11" fill="#FF9E8C" />
+                            <path fill="none" stroke="#F6BFA8" stroke-width="5" stroke-linecap="round"
+                                d="M261 240C265 248 264 254 257 255" />
+                            <!-- 표정 1: 휴대폰을 보는 중 -->
+                            <g class="face face-1" fill="none" stroke="#1C2140" stroke-width="6" stroke-linecap="round">
+                                <path d="M192 190C202 184 216 184 226 189M296 189C306 184 320 184 330 190" />
+                                <g class="man-blink" fill="#1C2140" stroke="none">
+                                    <ellipse cx="211" cy="230" rx="9" ry="12" />
+                                    <ellipse cx="311" cy="230" rx="9" ry="12" />
+                                    <circle cx="214" cy="225" r="3" fill="#fff" />
+                                    <circle cx="314" cy="225" r="3" fill="#fff" />
+                                </g>
+                                <path d="M246 286H276" />
+                            </g>
+                            <!-- 표정 2: 헷갈리기 시작 -->
+                            <g class="face face-2" fill="none" stroke="#1C2140" stroke-width="6" stroke-linecap="round">
+                                <path d="M190 196C200 184 214 180 226 180M296 180C308 180 322 184 332 196" />
+                                <g stroke="none">
+                                    <circle cx="210" cy="230" r="16" fill="#fff" />
+                                    <circle cx="312" cy="230" r="16" fill="#fff" />
+                                    <circle cx="213" cy="234" r="7" fill="#1C2140" />
+                                    <circle cx="309" cy="234" r="7" fill="#1C2140" />
+                                </g>
+                                <path d="M240 290C246 282 252 282 258 289S272 296 280 286" />
+                                <path fill="#8FC3FF" stroke="none"
+                                    d="M350 140C362 158 366 166 366 174A15 15 0 0 1 336 174C336 166 340 156 350 140Z" />
+                            </g>
+                            <!-- 표정 3: 빙글빙글 -->
+                            <g class="face face-3" fill="none" stroke="#1C2140" stroke-width="5" stroke-linecap="round">
+                                <path stroke-width="6"
+                                    d="M184 196C196 182 212 178 226 180M296 180C310 178 326 182 338 196" />
+                                <circle cx="209" cy="230" r="25" fill="#fff" stroke="none" />
+                                <circle cx="313" cy="230" r="25" fill="#fff" stroke="none" />
+                                <path class="man-spin"
+                                    d="M209.0 230.0L209.3 230.1L209.5 230.3L209.7 230.7L209.6 231.1L209.3 231.5L208.9 231.9L208.3 232.1L207.6 232.1L206.8 231.8L206.1 231.3L205.6 230.5L205.2 229.5L205.2 228.4L205.5 227.2L206.2 226.2L207.2 225.3L208.5 224.6L210.1 224.4L211.7 224.6L213.2 225.3L214.6 226.4L215.7 228.0L216.3 229.8L216.4 231.9L215.9 234.0L214.8 235.9L213.1 237.5L211.0 238.6L208.6 239.2L206.1 239.0L203.6 238.2L201.3 236.6L199.5 234.4L198.4 231.8L198.0 228.8L198.4 225.8L199.7 222.9L201.7 220.4L204.5 218.5L207.7 217.4L211.2 217.2L214.7 218.0L217.9 219.7L220.6 222.3L222.6 225.6L223.6 229.4L223.5 233.4L222.3 237.3L220.1 240.9L216.9 243.7L213.0 245.6L208.7 246.5L204.1 246.1L199.8 244.4L196.1 241.7L193.1 237.9L191.3 233.4L190.7 228.5L191.5 223.5L193.6 218.8" />
+                                <path class="man-spin"
+                                    d="M313.0 230.0L313.3 230.1L313.5 230.3L313.7 230.7L313.6 231.1L313.3 231.5L312.9 231.9L312.3 232.1L311.6 232.1L310.8 231.8L310.1 231.3L309.6 230.5L309.2 229.5L309.2 228.4L309.5 227.2L310.2 226.2L311.2 225.3L312.5 224.6L314.1 224.4L315.7 224.6L317.2 225.3L318.6 226.4L319.7 228.0L320.3 229.8L320.4 231.9L319.9 234.0L318.8 235.9L317.1 237.5L315.0 238.6L312.6 239.2L310.1 239.0L307.6 238.2L305.3 236.6L303.5 234.4L302.4 231.8L302.0 228.8L302.4 225.8L303.7 222.9L305.7 220.4L308.5 218.5L311.7 217.4L315.2 217.2L318.7 218.0L321.9 219.7L324.6 222.3L326.6 225.6L327.6 229.4L327.5 233.4L326.3 237.3L324.1 240.9L320.9 243.7L317.0 245.6L312.7 246.5L308.1 246.1L303.8 244.4L300.1 241.7L297.1 237.9L295.3 233.4L294.7 228.5L295.5 223.5L297.6 218.8" />
+                                <path fill="#8A2F45" stroke-width="6" stroke-linejoin="round"
+                                    d="M232 290C238 278 246 292 254 281S270 292 276 281S290 280 290 292C288 308 274 314 260 314S234 306 232 290Z" />
+                                <path fill="#8FC3FF" stroke="none"
+                                    d="M146 150C158 168 162 176 162 184A15 15 0 0 1 132 184C132 176 136 166 146 150ZM384 118C394 133 398 140 398 147A13 13 0 0 1 372 147C372 140 376 132 384 118Z" />
+                            </g>
+                        </g>
+                        <!-- 몸, 팔, 휴대폰 -->
+                        <path fill="#4C66B8"
+                            d="M60 540C62 432 110 372 206 350C230 378 292 378 316 350C412 372 458 432 460 540Z" />
+                        <path fill="#3E56A3"
+                            d="M206 350C196 364 196 380 214 392C240 408 282 408 308 392C326 380 326 364 316 350C292 378 230 378 206 350Z" />
+                        <path fill="none" stroke="#E3E9F8" stroke-width="5" stroke-linecap="round"
+                            d="M232 400V432M290 400V426" />
+                        <g class="man-hands">
+                            <rect x="204" y="396" width="114" height="150" rx="18" fill="#0C0F22" />
+                            <rect x="209" y="401" width="104" height="145" rx="14" fill="#20264A" />
+                            <rect x="220" y="412" width="34" height="34" rx="10" fill="#0C0F22" />
+                            <circle cx="230" cy="422" r="5" fill="#4C5F9E" />
+                            <circle cx="243" cy="435" r="5" fill="#4C5F9E" />
+                            <path fill="#4C66B8"
+                                d="M78 540C92 492 140 470 196 476L208 540ZM444 540C430 492 382 470 326 476L314 540Z" />
+                            <path fill="none" stroke="#3E56A3" stroke-width="5" stroke-linecap="round"
+                                d="M120 506C142 488 168 480 194 480M402 506C380 488 354 480 328 480" />
+                            <g fill="#FFD8C4" stroke="#F6BFA8" stroke-width="3">
+                                <rect x="180" y="462" width="54" height="22" rx="11" />
+                                <rect x="178" y="484" width="58" height="22" rx="11" />
+                                <rect x="180" y="506" width="54" height="22" rx="11" />
+                                <rect x="288" y="462" width="54" height="22" rx="11" />
+                                <rect x="286" y="484" width="58" height="22" rx="11" />
+                                <rect x="288" y="506" width="54" height="22" rx="11" />
+                            </g>
+                        </g>
+                        <!-- 머리 앞을 지나는 말 -->
+                        <g class="man-orbit" font-size="24" font-weight="800" text-anchor="middle">
+                            <g>
+                                <rect x="-40" y="-20" width="80" height="40" rx="20" fill="#12235A" /><text y="9"
+                                    fill="#fff">10일?</text>
+                                <animateMotion dur="7s" begin="0s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="hidden;visible" calcMode="discrete" dur="7s"
+                                    begin="0s" repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <rect x="-40" y="-20" width="80" height="40" rx="20" fill="#fff" /><text y="9"
+                                    fill="#12235A">격주?</text>
+                                <animateMotion dur="7s" begin="-1.75s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="hidden;visible" calcMode="discrete" dur="7s"
+                                    begin="-1.75s" repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <rect x="-40" y="-20" width="80" height="40" rx="20" fill="#12235A" /><text y="9"
+                                    fill="#fff">휴재?</text>
+                                <animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="hidden;visible" calcMode="discrete" dur="7s"
+                                    begin="-3.5s" repeatCount="indefinite" />
+                            </g>
+                            <g>
+                                <rect x="-42" y="-20" width="84" height="40" rx="20" fill="#fff" /><text y="9"
+                                    fill="#12235A">몇 화?</text>
+                                <animateMotion dur="7s" begin="-5.25s" repeatCount="indefinite"
+                                    path="M22 92A239 52 0 0 1 500 92A239 52 0 0 1 22 92Z" />
+                                <animate attributeName="visibility" values="hidden;visible" calcMode="discrete" dur="7s"
+                                    begin="-5.25s" repeatCount="indefinite" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- 문제에서 해결로: 쌓이던 말풍선이 흐려지고 한 문장이 남음 -->
+                <div class="sec full think">
+                    <ul class="think-list">
+                        <li style="--x: 9%; --y: 13%; --mx: 6%; --my: 6%">오늘 올라오는 날 맞나?</li>
+                        <li class="me" style="--x: 60%; --y: 9%; --mx: 34%; --my: 15%">휴재였네, 괜히 들어왔다</li>
+                        <li class="big" style="--x: 32%; --y: 27%; --mx: 6%; --my: 25%">지난주에 몇 화까지 봤더라?</li>
+                        <li style="--x: 72%; --y: 33%; --mx: 44%; --my: 36%">코인 2개가 모자라네</li>
+                        <li class="me" style="--x: 6%; --y: 43%; --mx: 8%; --my: 46%">10일 연재였나, 격주였나?</li>
+                        <li class="pale" style="--x: 38%; --y: 6%; --mx: 100%; --my: 0%">계산기 또 켜야 돼</li>
+                        <li class="big" style="--x: 53%; --y: 51%; --mx: 24%; --my: 56%">4연 1휴면 이번 주가 쉬는 주야?</li>
+                        <li style="--x: 13%; --y: 66%; --mx: 6%; --my: 67%">보너스 코인 벌써 사라졌어</li>
+                        <li class="me" style="--x: 74%; --y: 68%; --mx: 30%; --my: 77%">이번 달에 얼마 썼지?</li>
+                        <li class="pale" style="--x: 30%; --y: 53%; --mx: 100%; --my: 0%">작가님 SNS에 공지 있나?</li>
+                        <li style="--x: 39%; --y: 79%; --mx: 8%; --my: 87%">미리 산 회차가 어디까지였지?</li>
+                        <li class="pale" style="--x: 7%; --y: 86%; --mx: 100%; --my: 0%">적어 둔 표 또 열어야겠다</li>
+                    </ul>
+                    <p class="think-line"><span>웹툰을 볼 때마다 반복하던 생각들</span><em>매번 외우는 대신,<br>앱이 기억하게 할 수는
+                            없을까?</em><strong>그래서 직접 만들었습니다</strong></p>
+                </div>
+
+                <!-- 해결: 네 순간을 하나씩 -->
                 <div class="sec">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">기획 · 문제</p>
-                            <p class="sec-title">"오늘 올라오는 날 맞나? 코인은 남았나?"<br>밤 10시마다 웹툰 앱 네 개를 돌아가며 확인했습니다</p>
-                            <p class="sec-desc">작품마다 연재 주기가 달라서 다 외울 수가 없었어요. 엑셀에 따로 정리해 보기도 했고, 올라오는 날인 줄 알고 들어갔다가 허탕을
-                                친 적도 있습니다. 모보는 제가 직접 겪은 이 불편함에서 시작했습니다.</p>
+                            <p class="sec-label">해결</p>
+                            <p class="sec-title">감상 전 확인부터 감상 후 정산까지, 끊기던 네 순간을 이었습니다</p>
                         </div>
-                        <div class="sec-content up">
-                            <ul class="lanes">
-                                <li><span class="lane-name">매주 연재</span><span class="lane-bar"
-                                        data-on="3,10,17,24"></span></li>
-                                <li><span class="lane-name">10일 연재</span><span class="lane-bar"
-                                        data-on="2,12,22"></span></li>
-                                <li><span class="lane-name">격주 연재</span><span class="lane-bar" data-on="5,19"></span>
-                                </li>
-                                <li><span class="lane-name">3주 연재, 1주 휴재</span><span class="lane-bar" data-on="1,8,15"
-                                        data-off="22"></span></li>
-                                <li><span class="lane-name">주 2회 연재</span><span class="lane-bar"
-                                        data-on="2,6,9,13,16,20,23,27"></span></li>
-                            </ul>
-                            <p class="caption">네 주 동안의 연재일(남색)과 휴재일(연한 파란색). 주기가 얼마나 제각각인지 보여주는 예시입니다.</p>
+                        <div class="sec-content row middle moments up">
+                            <ol class="col-5 moment-list">
+                                <li><button class="on" type="button" style="--time: 9.2s"><span class="moment-q">앱마다 흩어진
+                                            작품</span><strong>통합 보기</strong><span class="moment-a">네 플랫폼을 한 목록에
+                                            모았습니다</span></button></li>
+                                <li><button type="button" style="--time: 9.8s"><span class="moment-q">외울 수 없는
+                                            연재일</span><strong>맞춤 스케줄러</strong><span class="moment-a">휴재 주기까지 알아서
+                                            계산합니다</span></button></li>
+                                <li><button type="button" style="--time: 10.2s"><span class="moment-q">모르는 코인
+                                            합계</span><strong>오늘 필요한 재화</strong><span class="moment-a">작품 상태를 바꾸면 합계도 바로
+                                            바뀌어요</span></button></li>
+                                <li><button type="button" style="--time: 7s"><span class="moment-q">잊어버린
+                                            회차</span><strong>+1화 버튼</strong><span class="moment-a">한 번 누르면 바로
+                                            기록됩니다</span></button></li>
+                            </ol>
+                            <div class="col-7 moment-stage">
+                                <div class="moment-shot on"><video src="./video/mobo-platform.mp4"
+                                        poster="./images/mobo/mobo-platform.jpg" width="720" height="1042" muted
+                                        playsinline preload="none"
+                                        aria-label="요일별 첫 화면을 내리며 레진, 봄툰, 리디, 미블 작품을 차례로 보는 영상"></video></div>
+                                <div class="moment-shot"><video src="./video/mobo-schedule.mp4"
+                                        poster="./images/mobo/mobo-schedule.jpg" width="720" height="1042" muted
+                                        playsinline preload="none"
+                                        aria-label="연재 일정에서 매주, 10일 연재, 격주 연재 탭을 차례로 누르는 영상. 2를 적으면 12와 22가 이어서 제안된다"></video>
+                                </div>
+                                <div class="moment-shot"><video src="./video/mobo-coin.mp4"
+                                        poster="./images/mobo/mobo-coin.jpg" width="720" height="1042" muted playsinline
+                                        preload="none" aria-label="작품 하나를 휴재로 바꾸자 오늘의 필요 코인이 9개에서 6개로 바뀌는 영상"></video>
+                                </div>
+                                <div class="moment-shot"><video src="./video/mobo-episode.mp4"
+                                        poster="./images/mobo/mobo-episode.jpg" width="720" height="1042" muted
+                                        playsinline preload="none"
+                                        aria-label="작품 카드의 +1화 버튼을 누르자 1화가 2화로 바뀌는 영상"></video></div>
+                                <p class="moment-cover" aria-hidden="true">통합 보기</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 기획 · 기능 -->
+                <!-- 사용 흐름 -->
                 <div class="sec gray">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">기획 · 기능</p>
-                            <p class="sec-title">그래서 불편했던 순간마다 기능을 하나씩 붙여봤습니다</p>
-                            <p class="sec-desc">웹툰을 보기 전, 결제하기 전, 보고 난 뒤에 무엇이 번거로운지 순서대로 살펴봤습니다. 그 불편함에 하나씩 답한다는 마음으로
-                                기능을 정했어요.</p>
-                        </div>
-                        <ul class="sec-content match up">
-                            <li class="match-head">
-                                <p>불편함</p>
-                                <p>기능</p>
-                            </li>
-                            <li>
-                                <p>여러 플랫폼에 흩어진 작품</p>
-                                <p><strong>통합 보기</strong>네 플랫폼의 작품을 요일별로 한 화면에</p>
-                            </li>
-                            <li>
-                                <p>작품마다 다른 연재와 휴재 주기</p>
-                                <p><strong>맞춤 스케줄러</strong>매주, 10일, 격주, 정기 휴재를 자동으로 계산</p>
-                            </li>
-                            <li>
-                                <p>볼 때마다 직접 더해야 하는 비용</p>
-                                <p><strong>지갑과 재화 예측</strong>잔액과 비교해 부족한 만큼만 표시</p>
-                            </li>
-                            <li>
-                                <p>남지 않는 회차와 소비 기록</p>
-                                <p><strong>+1화, 빠른 차감, 월말정산</strong>한 번 누르면 회차와 소비를 함께 기록</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 설계 · 정보 구조 -->
-                <div class="sec">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">설계 · 정보 구조</p>
-                            <p class="sec-title">매일 쓰는 것은 첫 화면에, 가끔 쓰는 것은 메뉴에</p>
-                        </div>
-                        <ul class="sec-content ia">
-                            <li class="up">
-                                <p class="ia-name main">첫 화면</p>
-                                <ul>
-                                    <li>지갑과 출석 버튼</li>
-                                    <li>요일 탭</li>
-                                    <li>플랫폼별 작품 카드</li>
-                                    <li>오늘 필요한 재화</li>
-                                </ul>
-                            </li>
-                            <li class="up">
-                                <p class="ia-name main">작품 추가</p>
-                                <ul>
-                                    <li>단일 추가</li>
-                                    <li>요일별 일괄 추가</li>
-                                    <li>연재 일정과 정기 휴재</li>
-                                </ul>
-                            </li>
-                            <li class="up">
-                                <p class="ia-name">작품 모아보기</p>
-                                <ul>
-                                    <li>10일 연재, 격주 연재</li>
-                                    <li>휴재 작품, 완결 작품</li>
-                                    <li>작품 검색</li>
-                                </ul>
-                            </li>
-                            <li class="up">
-                                <p class="ia-name">재화 및 정산</p>
-                                <ul>
-                                    <li>정주행 계산기, 빠른 차감</li>
-                                    <li>오늘 작품 정산</li>
-                                    <li>이번 달 월말정산</li>
-                                </ul>
-                            </li>
-                            <li class="up">
-                                <p class="ia-name">모보 설정과 알림</p>
-                                <ul>
-                                    <li>플랫폼 설정</li>
-                                    <li>출석 링크 설정</li>
-                                    <li>알림 설정</li>
-                                </ul>
-                            </li>
-                            <li class="up">
-                                <p class="ia-name">기록 및 도움말</p>
-                                <ul>
-                                    <li>백업, 복구</li>
-                                    <li>모보 사용 가이드</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 설계 · 사용 흐름 -->
-                <div class="sec gray">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">설계 · 사용 흐름</p>
+                            <p class="sec-label">사용 흐름</p>
                             <p class="sec-title">여러 앱을 오가던 일곱 단계를 네 단계로 줄였습니다</p>
                         </div>
-                        <div class="sec-content row">
-                            <div class="col-6 flow up">
-                                <p class="flow-name">모보를 쓰기 전</p>
+                        <div class="sec-content short">
+                            <div class="flow up">
+                                <p class="flow-num"><strong>7</strong>모보를 쓰기 전</p>
                                 <ol>
                                     <li>A 플랫폼 열기</li>
                                     <li>연재 확인</li>
@@ -261,8 +955,8 @@
                                     <li>감상</li>
                                 </ol>
                             </div>
-                            <div class="col-6 flow after up">
-                                <p class="flow-name">모보를 쓴 뒤</p>
+                            <div class="flow after up">
+                                <p class="flow-num"><strong>4</strong>모보를 쓴 뒤</p>
                                 <ol>
                                     <li>모보 열기</li>
                                     <li>오늘 볼 작품 확인</li>
@@ -274,30 +968,14 @@
                     </div>
                 </div>
 
-                <!-- 설계 · 화면 구조 -->
-                <div class="sec">
-                    <div class="inner row middle">
-                        <div class="col-6">
-                            <div class="up">
-                                <p class="sec-label">설계 · 화면 구조</p>
-                                <p class="sec-title">위에서 아래로, 확인하는 순서대로</p>
-                            </div>
-                            <ol class="sec-content steps up">
-                                <li><span class="step-num">1</span>
-                                    <p><strong>지갑</strong>남은 재화를 먼저 알아야 오늘 얼마나 볼 수 있는지 가늠할 수 있습니다.</p>
-                                </li>
-                                <li><span class="step-num">2</span>
-                                    <p><strong>요일</strong>모보를 열면 오늘 요일이 먼저 골라져 있어, 누르지 않아도 오늘 작품이 보입니다.</p>
-                                </li>
-                                <li><span class="step-num">3</span>
-                                    <p><strong>오늘 필요한 재화</strong>하나하나 더하지 않아도 되도록 플랫폼별 합계를 먼저 보여줍니다.</p>
-                                </li>
-                                <li><span class="step-num">4</span>
-                                    <p><strong>작품 카드</strong>+1화 버튼을 카드 안에 넣어서 다른 화면으로 넘어가지 않아도 돼요.</p>
-                                </li>
-                            </ol>
+                <!-- 화면 구조 -->
+                <div class="sec guide">
+                    <div class="inner">
+                        <div class="up">
+                            <p class="sec-label">화면 구조</p>
+                            <p class="sec-title">위에서 아래로, 확인하는 순서대로</p>
                         </div>
-                        <div class="col-6 up">
+                        <div class="sec-content guide-box up">
                             <div class="phone">
                                 <div class="phone-screen"><img src="./images/mobo/screen-home.jpg" width="640"
                                         height="1270" alt="모보 첫 화면에 번호로 표시한 영역. 위에서부터 지갑, 요일, 필요한 코인, 작품 카드"></div>
@@ -306,568 +984,408 @@
                                 <span class="step-num" style="top: 58.5%" aria-hidden="true">3</span>
                                 <span class="step-num" style="top: 75%" aria-hidden="true">4</span>
                             </div>
+                            <ol class="guide-list">
+                                <li style="--y: .29"><strong>1. 지갑</strong>오늘 얼마나 볼 수 있는지 먼저</li>
+                                <li style="--y: .465"><strong>2. 요일</strong>열자마자 오늘이 골라져 있음</li>
+                                <li style="--y: .585"><strong>3. 필요한 재화</strong>더하지 않아도 합계가 보임</li>
+                                <li style="--y: .75"><strong>4. 작품 카드</strong>카드 안에서 바로 +1화</li>
+                            </ol>
                         </div>
                     </div>
                 </div>
 
-                <!-- 디자인 · 컬러 -->
+                <!-- 컬러 -->
                 <div class="sec gray">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">디자인 · 컬러</p>
+                            <p class="sec-label">컬러와 글꼴</p>
                             <p class="sec-title">색은 꼭 필요한 곳에만</p>
-                            <p class="sec-desc">웹툰 표지는 저마다 색이 다릅니다. 그래서 화면은 무채색으로 비워 두고, 색은 플랫폼을 구분하거나 상태를 알려줄 때만 썼습니다.
-                                표지보다 튀지 않도록 채도도 낮췄어요.</p>
+                            <p class="sec-desc">웹툰 표지가 돋보이도록 화면은 무채색으로 비우고, 색은 플랫폼을 구분할 때 썼습니다.</p>
                         </div>
-
-                        <!-- 플랫폼별 버튼 -->
-                        <div class="sec-content up">
-                            <p class="small-title">모양은 그대로, 플랫폼 색만 다르게</p>
-                            <ul class="state-list">
-                                <li>
-                                    <p>레진</p>
-                                    <div class="state-tab" style="--on: #F1D5D8; --on-text: #943F47"><span>연재
-                                            중</span><span>휴재</span><span>완결</span></div>
-                                </li>
-                                <li>
-                                    <p>봄툰</p>
-                                    <div class="state-tab" style="--on: #F3D7E6; --on-text: #A04476"><span>연재
-                                            중</span><span>휴재</span><span>완결</span></div>
-                                </li>
-                                <li>
-                                    <p>리디</p>
-                                    <div class="state-tab" style="--on: #D6E6F5; --on-text: #376C99"><span>연재
-                                            중</span><span>휴재</span><span>완결</span></div>
-                                </li>
-                                <li>
-                                    <p>미블</p>
-                                    <div class="state-tab" style="--on: #DCE2F4; --on-text: #4B609A"><span>연재
-                                            중</span><span>휴재</span><span>완결</span></div>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- 글꼴 -->
-                        <div class="sec-content row middle font-row up">
-                            <p class="col-6 font-name">Pretendard</p>
-                            <p class="col-6">처음에는 손글씨 느낌의 글꼴을 썼는데, 글자가 더 잘 읽히도록 Pretendard로 바꿨습니다.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 디자인 · 색상표 -->
-                <div class="sec gray">
-                    <div class="inner">
-                        <div class="row">
-
-                            <!-- 라이트 모드 -->
-                            <div class="col-6 palette up">
-                                <p class="palette-name">라이트 모드</p>
-                                <p class="palette-sub">기본</p>
-                                <ul class="chips c4">
-                                    <li style="--c: #333333">#333333<span>버튼 · 글자</span></li>
-                                    <li style="--c: #FFFFFF">#FFFFFF<span>카드 · 창</span></li>
-                                    <li style="--c: #F4F6F8">#F4F6F8<span>배경</span></li>
-                                    <li style="--c: #F9F9F9">#F9F9F9<span>입력 칸</span></li>
-                                </ul>
-                                <p class="palette-sub">플랫폼 (강조 · 글자 · 선 · 바탕)</p>
-                                <div class="chip-row">
-                                    <p>레진</p>
-                                    <ul class="chips c4">
-                                        <li style="--c: #E60012">#E60012</li>
-                                        <li style="--c: #A65B60">#A65B60</li>
-                                        <li style="--c: #D8AFB2">#D8AFB2</li>
-                                        <li style="--c: #F8E9E9">#F8E9E9</li>
-                                    </ul>
-                                </div>
-                                <div class="chip-row">
-                                    <p>봄툰</p>
-                                    <ul class="chips c4">
-                                        <li style="--c: #EC559E">#EC559E</li>
-                                        <li style="--c: #AA6485">#AA6485</li>
-                                        <li style="--c: #D9B0C4">#D9B0C4</li>
-                                        <li style="--c: #F8EAF1">#F8EAF1</li>
-                                    </ul>
-                                </div>
-                                <div class="chip-row">
-                                    <p>리디</p>
-                                    <ul class="chips c4">
-                                        <li style="--c: #1E90FF">#1E90FF</li>
-                                        <li style="--c: #527C9F">#527C9F</li>
-                                        <li style="--c: #B0C8DC">#B0C8DC</li>
-                                        <li style="--c: #E9F1F8">#E9F1F8</li>
-                                    </ul>
-                                </div>
-                                <div class="chip-row">
-                                    <p>미블</p>
-                                    <ul class="chips c4">
-                                        <li style="--c: #004E9A">#004E9A</li>
-                                        <li style="--c: #64769F">#64769F</li>
-                                        <li style="--c: #B8C2DA">#B8C2DA</li>
-                                        <li style="--c: #EBEEF7">#EBEEF7</li>
-                                    </ul>
-                                </div>
-                                <p class="palette-sub">상태</p>
-                                <ul class="chips c4">
-                                    <li style="--c: #FFF4D1">#FFF4D1<span>필요 재화</span></li>
-                                    <li style="--c: #E8F0FE">#E8F0FE<span>누적 소비</span></li>
-                                    <li style="--c: #E8F5E9">#E8F5E9<span>출석 완료</span></li>
-                                    <li style="--c: #FFF0F0">#FFF0F0<span>소멸 예정</span></li>
-                                    <li style="--c: #F5F7FF">#F5F7FF<span>연재일 미설정</span></li>
-                                    <li style="--c: #E67E22">#E67E22<span>휴재</span></li>
-                                    <li style="--c: #7F8C8D">#7F8C8D<span>완결</span></li>
-                                    <li style="--c: #DDDDDD">#DDDDDD<span>선</span></li>
-                                </ul>
-                            </div>
-
-                            <!-- 다크 모드 -->
-                            <div class="col-6 palette dark up">
-                                <p class="palette-name">다크 모드</p>
-                                <p class="palette-sub">기본</p>
-                                <ul class="chips c4">
-                                    <li style="--c: #EFEFF1">#EFEFF1<span>글자</span></li>
-                                    <li style="--c: #2C2C2E">#2C2C2E<span>카드 · 창</span></li>
-                                    <li style="--c: #1A1A1B">#1A1A1B<span>배경</span></li>
-                                    <li style="--c: #323236">#323236<span>입력 칸</span></li>
-                                </ul>
-                                <p class="palette-sub">플랫폼 (바탕 · 선 · 글자)</p>
-                                <div class="chip-row">
-                                    <p>레진</p>
-                                    <ul class="chips c3">
-                                        <li style="--c: #493438">#493438</li>
-                                        <li style="--c: #8C6167">#8C6167</li>
-                                        <li style="--c: #E2B2B6">#E2B2B6</li>
-                                    </ul>
-                                </div>
-                                <div class="chip-row">
-                                    <p>봄툰</p>
-                                    <ul class="chips c3">
-                                        <li style="--c: #493440">#493440</li>
-                                        <li style="--c: #93677D">#93677D</li>
-                                        <li style="--c: #E0B1CA">#E0B1CA</li>
-                                    </ul>
-                                </div>
-                                <div class="chip-row">
-                                    <p>리디</p>
-                                    <ul class="chips c3">
-                                        <li style="--c: #303F4D">#303F4D</li>
-                                        <li style="--c: #5C809D">#5C809D</li>
-                                        <li style="--c: #ACCBE6">#ACCBE6</li>
-                                    </ul>
-                                </div>
-                                <div class="chip-row">
-                                    <p>미블</p>
-                                    <ul class="chips c3">
-                                        <li style="--c: #343B50">#343B50</li>
-                                        <li style="--c: #717FA4">#717FA4</li>
-                                        <li style="--c: #B8C4E5">#B8C4E5</li>
-                                    </ul>
-                                </div>
-                                <p class="palette-sub">온보딩에서만 쓰는 분홍</p>
-                                <ul class="chips c3">
-                                    <li style="--c: #BD5078">#BD5078<span>안내 글자</span></li>
-                                    <li style="--c: #D56189">#D56189<span>TAP! 표시</span></li>
-                                    <li style="--c: #FF9ABA">#FF9ABA<span>테두리</span></li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- 디자인 · 라이트와 다크 -->
-                <div class="sec">
-                    <div class="inner row middle">
-                        <div class="col-6">
-                            <div class="up">
-                                <p class="sec-label">디자인 · 라이트와 다크</p>
-                                <p class="sec-title">모드가 바뀌어도<br>보는 순서는 같습니다</p>
-                            </div>
-                            <ul class="sec-content lines up">
-                                <li><strong>자리는 그대로</strong>지갑, 요일, 필요한 재화, 작품의 위치와 크기가 두 모드에서 똑같습니다. 어느 쪽을 쓰든 다시 익힐 필요가
-                                    없어요.</li>
-                                <li><strong>#000000은 쓰지않기</strong>배경은 #1A1A1B, 카드는 #2C2C2E로 밝기를 조금 나눠, 어두운 화면에서도 카드의 경계가
-                                    보입니다.</li>
-                                <li><strong>플랫폼 색은 어둡게</strong>레진의 붉은색도 어두운 바탕에서 튀지 않도록 한 톤 낮췄습니다.</li>
-                            </ul>
-                        </div>
-                        <div class="col-6 duo up">
-                            <img src="./images/mobo/phone-home.webp" width="708" height="1320" alt="라이트 모드로 본 모보 첫 화면">
-                            <img src="./images/mobo/phone-dark.webp" width="708" height="1320"
-                                alt="다크 모드로 본 모보 첫 화면. 지갑, 요일, 작품의 위치가 라이트 모드와 같다">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 디자인 · 핵심 화면 -->
-                <div class="sec gray">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">디자인 · 핵심 화면</p>
-                            <p class="sec-title">적어 두면 알아서 채우고, 필요한 만큼만 알려줍니다</p>
-                        </div>
-                        <ul class="sec-content three">
+                        <ul class="sec-content tones">
                             <li class="up">
-                                <div class="shot"><img src="./images/mobo/pop-schedule.png" width="360" height="670"
-                                        alt="10일 연재에 2를 입력하자 12와 22가 이어서 제안되는 화면"></div>
-                                <p class="shot-text"><strong>맞춤 스케줄러</strong>10일 연재에 2만 적어도 2 / 12 / 22로 이어서 채웁니다.</p>
+                                <p>레진</p><span style="--c: #E60012">#E60012</span><span
+                                    style="--c: #A65B60">#A65B60</span><span class="light"
+                                    style="--c: #D8AFB2">#D8AFB2</span><span class="light"
+                                    style="--c: #F8E9E9">#F8E9E9</span>
                             </li>
                             <li class="up">
-                                <div class="shot"><img src="./images/mobo/pop-settle.png" width="360" height="511"
-                                        alt="오늘 볼 작품을 골라 한 번에 정산하는 화면"></div>
-                                <p class="shot-text"><strong>재화 예측</strong>오늘 볼 작품을 고르면 필요한 재화를 더해 한 번에 정산합니다.</p>
+                                <p>봄툰</p><span class="light" style="--c: #EC559E">#EC559E</span><span
+                                    style="--c: #AA6485">#AA6485</span><span class="light"
+                                    style="--c: #D9B0C4">#D9B0C4</span><span class="light"
+                                    style="--c: #F8EAF1">#F8EAF1</span>
                             </li>
                             <li class="up">
-                                <div class="shot"><img src="./images/mobo/pop-all.png" width="320" height="463"
-                                        alt="요일 전체 작품을 플랫폼별로 모아 보는 화면"></div>
-                                <p class="shot-text"><strong>통합 보기</strong>이 작품을 어느 앱에서 봤는지 떠올리지 않아도 됩니다. 한 목록에 다 모여
-                                    있어요.</p>
+                                <p>리디</p><span class="light" style="--c: #1E90FF">#1E90FF</span><span
+                                    style="--c: #527C9F">#527C9F</span><span class="light"
+                                    style="--c: #B0C8DC">#B0C8DC</span><span class="light"
+                                    style="--c: #E9F1F8">#E9F1F8</span>
                             </li>
+                            <li class="up">
+                                <p>미블</p><span style="--c: #004E9A">#004E9A</span><span
+                                    style="--c: #64769F">#64769F</span><span class="light"
+                                    style="--c: #B8C2DA">#B8C2DA</span><span class="light"
+                                    style="--c: #EBEEF7">#EBEEF7</span>
+                            </li>
+                            <li class="up">
+                                <p>기본</p><span style="--c: #1A1A1B">#1A1A1B</span><span
+                                    style="--c: #333333">#333333</span><span class="light"
+                                    style="--c: #DDDDDD">#DDDDDD</span><span class="light"
+                                    style="--c: #F4F6F8">#F4F6F8</span>
+                            </li>
+                        </ul>
+                        <ul class="rules">
+                            <li class="up"><strong>첫 화면은 무채색, 상세는 고유색</strong>표지와 색이 싸우지 않게 첫 화면의 플랫폼은 글자로만 적고, 수정·상세
+                                창에서만 독자에게 익숙한 고유색을 썼습니다.</li>
+                            <li class="up"><strong>#000000을 피한 다크 모드</strong>완전한 검정은 대비가 과해 눈이 피로합니다. #1A1A1B, #2C2C2E,
+                                #333333 단계로 카드 경계와 가독성을 잡았어요.</li>
+                            <li class="up"><strong>감성에서 판독성으로 바꾼 글꼴</strong>온글잎 박다현체로 시작했지만 숫자와 일정이 늘면서 본문은 Pretendard로
+                                바꾸고, 익숙한 감성은 로고에만 남겼습니다.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- 개선 1 · 작품 등록 -->
-                <div class="sec">
+                <!-- 라이트와 다크 -->
+                <div class="sec mode dark">
                     <div class="inner row middle">
-                        <div class="col-6">
-                            <div class="up">
-                                <p class="sec-label">개선 1 · 작품 등록</p>
-                                <p class="sec-title">기능은 그대로 두고,<br>처음 보이는 칸만 줄였습니다</p>
-                            </div>
-                            <ul class="sec-content lines up">
-                                <li><strong>발견한 문제</strong>요일 여덟 칸에 펼침 목록 두 개까지, 모든 설정이 세로로 쌓여 있었습니다. 작품 하나만 넣고 싶은 분도 전부
-                                    훑어봐야 했어요.</li>
-                                <li><strong>바꾼 점</strong>요일은 ‘연재 일정’ 한 칸으로 접고, 연재 상태는 바로 누를 수 있게 했습니다. 맨 아래에 있던 사진 선택은
-                                    제목 옆 표지 자리로 옮겼습니다.</li>
-                            </ul>
+                        <div class="col-6 up left">
+                            <p class="sec-label">라이트와 다크</p>
+                            <p class="big-title">모드가 바뀌어도<br>디자인 위계는 같습니다</p>
+                            <button class="mode-btn" type="button" role="switch" aria-checked="true"
+                                aria-label="다크 모드로 보기"><span>라이트</span><i></i><span>다크</span></button>
+                            <p class="mode-text">스위치를 눌러 보세요</p>
                         </div>
-                        <div class="col-6 compare up">
+                        <div class="col-6 up right">
+                            <div class="mode-view">
+                                <img src="./images/mobo/phone-home.webp" width="708" height="1320"
+                                    alt="라이트 모드로 본 모보 첫 화면">
+                                <img class="mode-dark" src="./images/mobo/phone-dark.webp" width="708" height="1320"
+                                    alt="다크 모드로 본 모보 첫 화면. 지갑, 요일, 작품의 위치가 라이트 모드와 같다">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 개선 1: 작품 등록 -->
+                <div class="sec">
+                    <div class="inner row middle fixes">
+                        <div class="col-5 up left">
+                            <p class="sec-label">개선 · 작품 등록</p>
+                            <p class="sec-title">기능은 그대로 두고,<br>처음 보이는 칸만 줄였습니다</p>
+                            <!-- data-before, data-after: 네모로 짚을 자리 (왼쪽, 위, 너비, 높이 %) -->
+                            <ol class="moment-list fix-list">
+                                <li><button class="on" type="button" data-before="5 38.8 86.6 14.2"
+                                        data-after="4.4 41.6 56 13"><span class="moment-q">요일 여덟 칸이 늘 펼쳐져
+                                            있었어요</span><strong>연재 일정 한 칸으로 <b>8칸 → 1칸</b></strong><span
+                                            class="moment-a">누를 때만 열리게 접었습니다</span></button></li>
+                                <li><button type="button" data-before="5 82 90 7.2"
+                                        data-after="4.4 20.8 23.8 18.8"><span class="moment-q">사진 추가가 맨 아래에 떨어져
+                                            있었어요</span><strong>제목 바로 옆으로</strong><span class="moment-a">표지와 제목을 한자리에서
+                                            넣습니다</span></button></li>
+                                <li><button type="button" data-before="4.4 15 91.2 75" data-group="true"><span
+                                            class="moment-q">비슷한 칸이 구분 없이 이어졌어요</span><strong>세 묶음으로 나누기</strong><span
+                                            class="moment-a">기능은 하나도 빼지 않았습니다</span></button></li>
+                            </ol>
+                        </div>
+                        <div class="col-7 compare big fix-view up right">
                             <div>
                                 <p class="small-title">개선 전</p>
-                                <img src="./images/mobo/add-before.jpg" width="716" height="1420"
-                                    alt="개선 전 작품 추가 창. 요일 여덟 칸과 모든 설정이 세로로 펼쳐져 있다">
+                                <div class="fix-img"><img src="./images/mobo/add-before.jpg" width="716" height="1420"
+                                        alt="개선 전 작품 추가 창. 요일 여덟 칸과 모든 설정이 세로로 펼쳐져 있다"><span class="spot spot-before"
+                                        aria-hidden="true"></span></div>
                             </div>
                             <div>
                                 <p class="small-title">개선 후</p>
-                                <img src="./images/mobo/add-after.jpg" width="716" height="1120"
-                                    alt="개선 후 작품 추가 창. 요일이 연재 일정 한 칸으로 접혀 있다">
+                                <div class="fix-img"><img src="./images/mobo/add-after.jpg" width="716" height="1120"
+                                        alt="개선 후 작품 추가 창. 요일이 연재 일정 한 칸으로 접히고, 표지 추가가 제목 옆에 있다"><span
+                                        class="spot spot-after" aria-hidden="true"></span>
+                                    <ul class="spot-group" aria-hidden="true">
+                                        <li style="--y: 20.4%; --h: 19.4%"><span>기본 정보</span></li>
+                                        <li style="--y: 41.4%; --h: 27.2%"><span>연재 일정</span></li>
+                                        <li style="--y: 70.4%; --h: 16.6%"><span>재화 설정</span></li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 개선 2 · 온보딩 -->
+                <!-- 개선 · 요일별 일괄 추가 -->
                 <div class="sec gray">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">개선 2 · 온보딩</p>
-                            <p class="sec-title">어디를 눌러야 할지 한눈에 보이도록</p>
-                            <p class="sec-desc">튜토리얼을 하다가 어디를 눌러야 할지 몰라 멈춘 분이 있었어요. 그래서 직접 눌러야 하는 단계에만 빛나는 테두리와 TAP! 표시를
-                                붙여, 읽기만 하는 단계와 구분했습니다.</p>
+                    <div class="inner row middle fixes">
+                        <div class="col-5 up left">
+                            <p class="sec-label">개선 · 요일별 일괄 추가</p>
+                            <p class="sec-title">처음 등록할 때,<br>적을 칸만 보이게 했습니다</p>
+                            <ol class="moment-list fix-list">
+                                <li><button class="on" type="button" data-before="4.4 19.2 90.4 65.6"
+                                        data-after="3.6 24 93.6 42"><span class="moment-q">안 쓰는 요일까지 아홉 칸이 다
+                                            보였어요</span><strong>고른 주기 한 칸만 <b>9칸 → 1칸</b></strong><span
+                                            class="moment-a">월요일을 고르면 월요일 칸만 나옵니다</span></button></li>
+                                <li><button type="button" data-before="4.4 90.4 90.4 7.6"
+                                        data-after="60 35.6 37.4 6"><span class="moment-q">저장을 눌러야만 목록이
+                                            남았어요</span><strong>쓰는 대로 자동 저장</strong><span class="moment-a">앱을 나갔다 와도 내용이
+                                            남아 있습니다</span></button></li>
+                                <li><button type="button" data-before="4.4 84.8 90.4 5.4"
+                                        data-after="3.6 79.4 93.6 6"><span class="moment-q">긴 안내문은 잘 읽히지
+                                            않았어요</span><strong>꼭 필요한 한 줄로</strong><span class="moment-a">자세한 설명은 물음표 안에
+                                            넣었습니다</span></button></li>
+                            </ol>
                         </div>
-                        <div class="sec-content row">
-                            <div class="col-6 tour up">
-                                <p class="small-title">읽는 단계</p>
-                                <img src="./images/mobo/tour-1.jpg" width="1000" height="660"
-                                    alt="튜토리얼 1단계. 요일 탭이 강조되고 다음 버튼이 있다">
+                        <div class="col-7 compare big tall fix-view up right">
+                            <div>
+                                <p class="small-title">개선 전</p>
+                                <div class="fix-img"><img src="./images/mobo/bulk-before.webp" width="809" height="1758"
+                                        alt="개선 전 일괄 추가 창. 월요일부터 격주 연재까지 입력칸 아홉 개가 모두 펼쳐져 있다"><span
+                                        class="spot spot-before" aria-hidden="true"></span></div>
                             </div>
-                            <div class="col-6 tour up">
-                                <p class="small-title">직접 누르는 단계</p>
-                                <img src="./images/mobo/tour-2.jpg" width="1000" height="660"
-                                    alt="튜토리얼 2단계. 월요일 탭에 분홍 테두리와 TAP 표시가 붙어 있다">
+                            <div>
+                                <p class="small-title">개선 후</p>
+                                <div class="fix-img"><img src="./images/mobo/bulk-after.webp" width="810" height="1122"
+                                        alt="개선 후 일괄 추가 창. 위에서 주기를 고르면 그 주기의 입력칸 하나만 보인다"><span class="spot spot-after"
+                                        aria-hidden="true"></span></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 개선 3, 4 · 연재 설정 -->
+                <!-- 개선 2, 3, 4 -->
                 <div class="sec">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">개선 3, 4 · 연재 설정</p>
-                            <p class="sec-title">헷갈리는 순간에는 한 줄 더, 모르는 칸은 나중에</p>
+                            <p class="sec-label">개선 · 온보딩과 연재 설정</p>
+                            <p class="sec-title">사용자가 멈춘 곳을 찾아 고쳤습니다</p>
                         </div>
-                        <div class="sec-content row">
-                            <div class="col-6 up">
+                        <ul class="sec-content three">
+                            <li class="up">
+                                <div class="shot cover"><img src="./images/mobo/tour-2.jpg" width="1000" height="660"
+                                        alt="튜토리얼 2단계. 월요일 탭에 분홍 테두리와 TAP 표시가 붙어 있다"></div>
+                                <p class="shot-text"><strong>누를 곳에만 TAP!</strong>바로 쓰고 싶은 분들을 위해 ‘건너뛰기’와 언제든 다시 여는 ‘미니
+                                    가이드’를 두고, 직접 눌러야 하는 단계에만 빛나는 테두리와 TAP! 표시를 분리해 헤매지 않게 했습니다.</p>
+                            </li>
+                            <li class="up">
                                 <div class="shot"><img src="./images/mobo/week.jpg" width="716" height="1008"
                                         alt="주차 선택 목록 위에 기준을 알려주는 안내 문구가 있는 화면"></div>
-                                <p class="shot-text"><strong>주차를 고르는 자리에 기준을 적었습니다</strong>4연 1휴 작품을 등록하는데, 만든 저도 지금이 몇
-                                    주차인지 헷갈리더라고요. 그래서 “휴재 후 복귀하는 주는 1주차예요.”라는 한 줄을 더했습니다. 계산 방식은 그대로입니다.</p>
-                            </div>
-                            <div class="col-6 up">
-                                <div class="shot wide">
-                                    <img src="./images/mobo/unset-banner.jpg" width="968" height="144"
-                                        alt="첫 화면의 연재일 설정이 필요한 작품 1개 알림">
-                                    <img src="./images/mobo/unset-list.jpg" width="756" height="420"
-                                        alt="연재일을 설정하지 않은 작품 목록">
-                                </div>
-                                <p class="shot-text"><strong>연재일을 몰라도 일단 등록됩니다</strong>등록을 막는 대신, 연재일이 비어 있는 작품이 몇 개인지 첫
-                                    화면에서 알려줍니다. 날짜를 채우면 목록에서 자동으로 빠져요.</p>
-                            </div>
-                        </div>
+                                <p class="shot-text"><strong>헷갈리는 자리에 한 줄 더</strong>복잡한 계산 로직을 뜯어고치는 대신, 주차를 고르는 바로 그
+                                    자리에 ‘휴재 후 복귀하는 주는 1주차’라는 기준 한 줄을 더해 설정 실수를 막았습니다.</p>
+                            </li>
+                            <li class="up">
+                                <div class="shot"><img src="./images/mobo/unset-list.jpg" width="756" height="420"
+                                        alt="연재일을 설정하지 않은 작품 목록"></div>
+                                <p class="shot-text"><strong>모르는 칸은 나중에</strong>연재일을 몰라도 등록을 막지 않습니다. 비어 있는 작품은 첫 화면에서
+                                    따로 알려 주고, 날짜를 채우면 목록에서 빠져요.</p>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
                 <!-- UI 변천사 -->
                 <div class="sec gray">
                     <div class="inner row middle">
-                        <div class="col-3 up">
+                        <div class="col-3 up left">
                             <p class="sec-label">UI 변천사</p>
                             <p class="sec-title">모습은 바뀌어도<br>순서는 그대로</p>
-                            <p class="sec-desc">매일 쓰는 분들은 손이 먼저 위치를 기억합니다. 그래서 세 버전을 거치는 동안에도 지갑, 요일, 플랫폼 순서는 바꾸지 않았습니다.
-                            </p>
+                            <p class="sec-desc">손이 기억하는 위치는 바꾸지 않았습니다.</p>
                         </div>
-                        <ol class="col-9 sec-content three versions">
-                            <li class="up">
-                                <img src="./images/mobo/ver-1.png" width="490" height="972"
-                                    alt="모보 첫 버전. 레진과 봄툰 두 플랫폼만 있다">
-                                <p class="shot-text"><strong>첫 버전</strong>두 플랫폼, 버튼은 모두 위에</p>
+                        <ol class="col-9 sec-content three versions timeline up">
+                            <li>
+                                <p class="ver-date">2026.03.20</p><img src="./images/mobo/ver-1.png" width="490"
+                                    height="972" alt="모보 첫 버전. 레진과 봄툰 두 플랫폼만 있다">
+                                <p class="shot-text"><strong>처음</strong>두 플랫폼</p>
                             </li>
-                            <li class="up">
-                                <img src="./images/mobo/ver-2.png" width="490" height="972"
-                                    alt="모보 두 번째 버전. 전체 버튼과 출석 버튼이 생겼다">
-                                <p class="shot-text"><strong>두 번째</strong>네 플랫폼으로 늘리고, 기능은 메뉴로</p>
+                            <li>
+                                <p class="ver-date">2026.04.20</p><img src="./images/mobo/ver-2.png" width="490"
+                                    height="972" alt="모보 두 번째 버전. 전체 버튼과 출석 버튼이 생겼다">
+                                <p class="shot-text"><strong>두 번째</strong>네 플랫폼</p>
                             </li>
-                            <li class="up">
-                                <img src="./images/mobo/ver-3.jpg" width="500" height="992"
-                                    alt="모보 현재 버전. 작품 카드가 첫 화면에 보인다">
-                                <p class="shot-text"><strong>지금</strong>글자는 읽기 쉽게, 작품은 먼저 보이게</p>
+                            <li>
+                                <p class="ver-date">2026.12.30</p><img src="./images/mobo/ver-3.jpg" width="500"
+                                    height="992" alt="모보 대규모 리뉴얼 버전. 작품 카드가 첫 화면에 보인다">
+                                <p class="shot-text"><strong>대규모 리뉴얼</strong>작품이 먼저 보이게</p>
                             </li>
                         </ol>
                     </div>
                 </div>
 
-                <!-- 개발 · AI 협업 -->
+                <!-- AI 협업 · 운영 -->
                 <div class="sec">
                     <div class="inner">
-                        <div class="row middle">
-                            <div class="col-6">
-                                <div class="up">
-                                    <p class="sec-label">개발 · AI 협업</p>
-                                    <p class="sec-title">코드는 AI와 함께 썼고,<br>무엇을 왜 바꿀지는 제가 정했습니다</p>
-                                    <p class="sec-desc">HTML도 모르는 상태에서 시작했지만 맡길 일과 직접 할 일을 나누고, 결과는 꼭 실제 기기에서 확인한 뒤에
-                                        반영했습니다.</p>
-                                </div>
-                            </div>
-                            <div class="col-6 chat up">
-                                <p class="small-title">실제 대화, 2026년 12월 12일 (줄여서 옮김)</p>
+                        <div class="up">
+                            <p class="sec-label">AI 협업 · 운영</p>
+                            <p class="sec-title">코드는 AI와 함께 썼고, 무엇을 왜 바꿀지는 제가 정했습니다</p>
+                            <p class="sec-desc">기획, 디자인, 코드 수정, 기기 테스트는 제가 맡고, 코드 개발과 오류 분석은 AI와 함께했어요.</p>
+                        </div>
+                        <ol class="sec-content cases">
+                            <li class="chat up">
+                                <p class="case-name">고칠 때</p>
+                                <p class="case-title">깜빡이는 화면의 원인을<br>찾았습니다</p>
                                 <div class="chat-list">
-                                    <p class="chat-me">‘오늘 모 볼까’에서 표지가 없으면 그냥 ‘표지 없음’이라고 뜨는데 그러지 말고, 작품을 등록했을 때처럼 제목을
-                                        올려두면 좋겠어.</p>
+                                    <p class="chat-me">가이드를 누르면 메인 화면이 잠깐 비치는데 고칠 수 있을까?</p>
                                     <div class="chat-reply">
                                         <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                                        <p class="chat-ai">작품 카드와 똑같이, 플랫폼별 배경색 위에 제목이 표시되게 바꾸자. 이미 있는 디자인을 다시 쓰면 돼.</p>
+                                        <p class="chat-ai">메뉴가 먼저 닫혀서예요. 실행 순서를 바꾸면 해결됩니다.</p>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <ul class="sec-content three roles">
-                            <li class="up">
-                                <p class="small-title">제가 한 일</p>
-                                <ul>
-                                    <li>문제 정의, 기능과 화면 설계</li>
-                                    <li>HTML, CSS, JS 직접 수정</li>
-                                    <li>기기 테스트와 우선순위 결정</li>
-                                </ul>
+                            </li>
+                            <li class="chat up">
+                                <p class="case-name">배포하기 전</p>
+                                <p class="case-title">접근 권한부터<br>확인했습니다</p>
+                                <div class="chat-list">
+                                    <p class="chat-me">알림 규칙에 문법 오류는 없어!</p>
+                                    <div class="chat-reply">
+                                        <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                        <p class="chat-ai">로그인 전에는 막히고 로그인 후에는 열리는지, 게시하기 전에 시험해 보자.</p>
+                                    </div>
+                                </div>
                             </li>
                             <li class="up">
-                                <p class="small-title">AI가 한 일</p>
-                                <ul>
-                                    <li>알림을 보내는 서버 코드 작성</li>
-                                    <li>GitHub Actions 워크플로우 관리</li>
-                                    <li>오류 원인 분석과 해결 방법 제안</li>
-                                </ul>
+                                <p class="case-name">운영하는 중</p>
+                                <p class="case-title">멈춘 서비스를 빠르게<br>복구했습니다</p>
+                                <p class="case-num">35분</p>
+                                <p class="case-text">접속이 몰려 서버 한도를 넘었을 때, 유료 요금제로 바로 바꿔 35분 안에 복구했습니다.</p>
                             </li>
-                            <li class="up">
-                                <p class="small-title">함께 한 일</p>
-                                <ul>
-                                    <li>정식 배포 전 최종 확인</li>
-                                    <li>알림 구독자 조회 한도를 50명에서 300명으로 확대</li>
-                                </ul>
-                            </li>
-                        </ul>
+                        </ol>
+                        <p class="case-note up">대화는 핵심만 줄여 옮겼습니다</p>
                     </div>
                 </div>
 
                 <!-- 결과 -->
-                <div class="sec gray">
+                <div class="sec result">
+                    <div class="inner row middle">
+                        <div class="col-7 up left">
+                            <p class="sec-label">결과</p>
+                            <p class="big-title">한 번 온 분들이<br>다시 찾아와 주셨습니다</p>
+                            <ul class="stats">
+                                <li><strong>996명</strong>활성 사용자</li>
+                                <li><strong>9분 36초</strong>평균 참여 시간</li>
+                                <li><strong>약 20번</strong>1인당 평균 방문<br>누적 세션 2만 회+</li>
+                                <li><strong>9.9만 회</strong>누적 이벤트<br>페이지뷰 3만 회</li>
+                            </ul>
+                            <p class="result-text">무료로 운영하며 2026년 4월부터 12월 28일까지 쌓인 Google Analytics 기록</p>
+                        </div>
+                        <div class="col-5 up right">
+                            <img class="result-graph" src="./images/mobo/analytics.png" width="926" height="796"
+                                alt="Google Analytics의 신규 사용자와 재방문 사용자 그래프. 재방문 선이 신규 선보다 위에 있다">
+                            <p class="result-text">파란 선이 다시 온 사용자, 초록 선이 새로 온 사용자</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 사용자 의견 -->
+                <div class="sec">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">결과</p>
-                            <p class="sec-title">한 번 온 분들이 다시 찾아와 주셨습니다</p>
-                            <p class="sec-desc">3월에 출시하고 4월에 Google Analytics를 붙였습니다. 그때부터 12월 22일까지 쌓인 기록이에요.</p>
+                            <p class="sec-label">사용자 의견</p>
+                            <p class="sec-title">보내주신 의견은 기능이 되었습니다</p>
                         </div>
-                        <ul class="sec-content three stats">
-                            <li class="up"><strong>994명</strong>활성 사용자</li>
-                            <li class="up"><strong>9분 30초</strong>사용자당 평균 참여 시간</li>
-                            <li class="up"><strong>약 20번</strong>한 사람이 방문한 평균 횟수</li>
+                        <ul class="sec-content talk">
+                            <li class="up"><q>요일 선택하는 버튼 옆에 ‘전체’ 버튼도 넣어주실 수 있을까요?</q><strong>‘전체’ 버튼</strong></li>
+                            <li class="up"><q>10일 연재+n주 휴재 같이하면 설정이 안되는 거 맞나요?</q><strong>휴재 함께 설정</strong></li>
+                            <li class="up"><q>계산기에서 입력한 금액을 지갑에 반영할 수 있는 기능</q><strong>빠른 차감</strong></li>
+                            <li class="up"><q>출석 팝업에서 플랫폼으로 바로 넘어가고, 코인백 계산기도 있으면 좋겠어요</q><strong>출석 바로가기 · 코인백
+                                    계산기</strong></li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- 결과 · 그래프와 의견 -->
-                <div class="sec gray">
-                    <div class="inner">
-                        <div class="row">
-                            <div class="col-6 graph up">
-                                <p class="small-title">새로 온 사용자와 다시 온 사용자</p>
-                                <img src="./images/mobo/analytics.png" width="470" height="405"
-                                    alt="Google Analytics의 신규 사용자와 재방문 사용자 그래프. 재방문 선이 신규 선보다 위에 있다">
-                                <p class="caption">파란 선은 다시 온 사용자, 초록 선은 새로 온 사용자입니다.</p>
-                            </div>
-                            <div class="col-6 up">
-                                <p class="small-title">보내주신 의견은 기능이 되었습니다</p>
-                                <ul class="voices">
-                                    <li><q>메인화면에서 요일 선택하는 버튼 옆에 ‘전체’ 버튼도 넣어주실 수 있을까요?</q><strong>요일 앞에 ‘전체’ 버튼
-                                            추가</strong></li>
-                                    <li><q>10일 연재+n주 휴재 같이하면 연재일 언제인지 설정이 안되는 거 맞나요?</q><strong>연재 주기와 정기 휴재를 함께
-                                            설정</strong></li>
-                                    <li><q>정주행 계산기에서 입력한 금액을 지갑/누적 소비에 반영할 수 있는 기능</q><strong>계산한 금액을 바로 빼는 ‘빠른
-                                            차감’</strong></li>
-                                </ul>
-                                <p class="voices-note">접속자가 몰려 모보가 멈춘 날도 있었어요. 알린 지 35분 만에 복구했고, 유료 요금제로 바꿔서 같은 일로 다시
-                                    막히지 않게 했습니다.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- 돌아보며 -->
-                <div class="sec">
+                <div class="sec gray">
                     <div class="inner">
                         <div class="up">
                             <p class="sec-label">돌아보며</p>
-                            <p class="sec-title">만들고 나서야 보인 것들</p>
+                            <p class="big-title">제가 헷갈리는 것은<br>사용자에게 두 배로 어려울 거라 생각합니다</p>
+                            <p class="big-desc">그래서 모보를 고칠 때마다 이 세 가지를 지켰습니다</p>
                         </div>
-                        <ul class="sec-content three lines-col">
-                            <li class="up"><strong>배운 점</strong>디자인은 화면을 그리는 데서 끝나지 않는다는 걸 배웠습니다. 어디서 막히는지 찾아 고치는 일까지가
-                                디자인이었어요.</li>
-                            <li class="up"><strong>아쉬운 점</strong>고친 뒤에 얼마나 쉬워졌는지, 아직 숫자로는 확인하지 못했습니다.</li>
-                            <li class="up"><strong>다음에 할 일</strong>온보딩에 걸리는 시간과 잘못 누른 횟수를 바꾸기 전과 후로 비교해 보고 싶습니다.</li>
+                        <ul class="rules shots">
+                            <li class="up">
+                                <div class="rule-img"><img src="./images/mobo/keep-word.webp" width="1200" height="821"
+                                        alt="매주, 10일 연재, 격주 연재, 연재 중, 휴재, 완결, 4연 1휴처럼 독자가 쓰는 말로 된 버튼들"></div><strong>독자가
+                                    쓰는 말 그대로</strong>10일 연재, 휴재, 4연 1휴처럼 웹툰 독자들이 평소 쓰는 말을 버튼에 그대로 담았습니다.
+                            </li>
+                            <li class="up">
+                                <div class="rule-img"><img src="./images/mobo/keep-sum.webp" width="1200" height="821"
+                                        alt="작품별 코인과 지갑 잔액을 더하고 빼는 계산은 뒤에 있고, 오늘의 필요 코인 6개만 앞에 보이는 그림"></div><strong>복잡한
+                                    계산은 뒤로</strong>작품마다 코인을 더하고 휴재를 빼는 일은 뒤에서 하고, 화면에는 답만 보여 줍니다.
+                            </li>
+                            <li class="up">
+                                <div class="rule-img"><img src="./images/mobo/keep-place.webp" width="1200" height="821"
+                                        alt="이전 화면과 지금 화면에서 지갑, 요일, 작품이 같은 순서로 놓인 것을 선으로 이은 그림"></div><strong>손이 기억하는
+                                    자리는 그대로</strong>지갑, 요일, 작품 순서를 지켜서, 업데이트해도 늘 쓰던 분들이 헤매지 않게 했어요.
+                            </li>
                         </ul>
                     </div>
                 </div>
 
             </div>
-        </section>
         </section>
 
         <!-- 02 모닝글로리 -->
         <section id="mg" class="project">
 
             <!-- 첫 화면 -->
-            <div class="hero">
+            <div class="hero full">
+                <div class="scene"><img src="./images/life/morningglory.webp" width="1920" height="1080"
+                        alt="아침 햇살이 드는 책상 위 노트북과 휴대폰에 리뉴얼한 모닝글로리 메인이 켜져 있는 모습"></div>
                 <div class="inner row">
-                    <div class="col-5">
-                        <p class="hero-num">PROJECT 02</p>
+                    <div class="col-5 up">
+                        <p class="hero-num">PROJECT 02 · 3주 작업</p>
                         <h2 class="hero-title">모닝글로리</h2>
-                        <p class="hero-desc">여러 갈래로 나뉜 첫 화면을 하나로 합치고, 구경에서 결제까지 끊기지 않게 이은 브랜드 사이트 · 쇼핑몰 리뉴얼입니다.</p>
-                        <ul class="hero-pages">
-                            <li>구현한 페이지</li>
-                            <li>메인</li>
-                            <li>쇼핑몰</li>
-                            <li>상품 상세</li>
-                            <li>주문 · 결제</li>
+                        <p class="hero-desc">구경에서 결제까지 끊기지 않는 반응형 리뉴얼</p>
+                        <ul class="hero-stats">
+                            <li><strong>6 → 1</strong>처음 마주하는 입구</li>
+                            <li><strong>7 → 5</strong>상단 메뉴</li>
+                            <li><strong>4페이지</strong>직접 구현</li>
                         </ul>
                         <div class="btns">
                             <a class="btn white" href="https://riverhate201-source.github.io/Re-morningglory/index.html"
                                 target="_blank" rel="noopener">RENEWAL WEB</a>
-                            <!-- 피그마 주소가 정해지면 아래 줄의 주석을 풀고 주소 넣기 -->
-                            <!-- <a class="btn" href="피그마 주소" target="_blank" rel="noopener">FIGMA</a> -->
+                            <a class="btn"
+                                href="https://www.figma.com/design/lvsrqlOtktkSrsXBGSm7Kw/%EB%AA%A8%EB%8B%9D%EA%B8%80%EB%A1%9C%EB%A6%AC-%EB%A6%AC%EB%89%B4%EC%96%BC-%EC%99%80%EC%9D%B4%EC%96%B4%ED%94%84%EB%A0%88%EC%9E%84?node-id=0-1&t=SxKJVUtMIu9XU7s2-1"
+                                target="_blank" rel="noopener">FIGMA</a>
                             <a class="btn" href="#mg-original">ORIGINAL</a>
                         </div>
-                        <dl class="hero-info">
-                            <div>
-                                <dt>기간</dt>
-                                <dd>3주</dd>
-                            </div>
-                            <div>
-                                <dt>역할</dt>
-                                <dd>기획 · 디자인 · 퍼블리싱</dd>
-                            </div>
-                            <div>
-
-                                <dt>화면</dt>
-                                <dd>PC, 태블릿, 모바일</dd>
-
-                            </div>
-                            <div>
-                                <dt>기술</dt>
-                                <dd>HTML5, CSS3, JavaScript</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <div class="col-7 devices">
-                        <img class="device-pc" src="./images/morningglory/laptop.webp" width="1765" height="854"
-                            alt="노트북에 띄운 리뉴얼 모닝글로리 메인 화면">
-                        <img class="device-mo" src="./images/morningglory/phone.webp" width="708" height="1320"
-                            alt="휴대폰에 띄운 리뉴얼 모닝글로리 메인 화면">
+                        <p class="hero-role">기획 · 디자인 · 퍼블리싱<br>메인, 쇼핑몰, 상품 상세, 주문 · 결제 구현<br>AI 협업 : Claude, Gemini</p>
                     </div>
                 </div>
             </div>
 
             <div class="project-body">
 
-                <!-- 기획 · 기존 사이트 분석 -->
+                <!-- 문제 -->
                 <div id="mg-original" class="sec">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">기획 · 기존 사이트 분석</p>
-                            <p class="sec-title">문구를 사러 왔는데, 갈 곳부터 골라야 했습니다</p>
+                    <div class="inner row middle">
+                        <div class="col-5 up left">
+                            <p class="sec-label">문제</p>
+                            <p class="big-title">문구를<br>사러 왔는데,<br>갈 곳부터<br>골라야 했습니다</p>
                         </div>
-                        <ul class="sec-content three origin">
-                            <li class="up">
-                                <img src="./images/morningglory/origin-intro.jpg" width="1200" height="686"
-                                    alt="기존 모닝글로리 첫 접속 화면. 여섯 개의 링크 상자가 있다">
-                                <p class="shot-text"><strong>첫 접속 화면</strong>홈페이지, 쇼핑몰, 인스타그램, 카페, 페이스북까지. 여섯 갈래 중 하나를
-                                    골라야 시작됩니다.</p>
-                                <p class="origin-fix">갈림길을 없애고 바로 메인으로</p>
-                            </li>
-                            <li class="up">
-                                <img src="./images/morningglory/origin-home.jpg" width="1200" height="686"
-                                    alt="기존 모닝글로리 홈페이지. 작은 상자에 매장, 보도자료, 공지가 나뉘어 있다">
-                                <p class="shot-text"><strong>브랜드 홈페이지</strong>작은 상자에 소식이 빽빽하고 제목은 잘려 있어요. 상품을 사러 가는 길도 잘
-                                    보이지 않습니다.</p>
-                                <p class="origin-fix">브랜드 이야기와 상품을 한 메인에</p>
-                            </li>
-                            <li class="up">
-                                <img src="./images/morningglory/origin-shop.jpg" width="1200" height="686"
-                                    alt="기존 모닝글로리 쇼핑몰. 연두색 배너와 상품 목록이 있다">
-                                <p class="shot-text"><strong>쇼핑몰</strong>앞의 두 화면과 색도 분위기도 달라, 같은 브랜드라는 느낌이 이어지지 않습니다.
-                                </p>
-                                <p class="origin-fix">네이비와 아이보리로 네 페이지를 통일</p>
-                            </li>
-                        </ul>
-                        <p class="caption">기존 사이트 www.morningglory.co.kr, 2026년 12월 캡처</p>
+                        <div class="col-7 up right">
+                            <img class="origin-big" src="./images/morningglory/origin-intro.jpg" width="1200"
+                                height="686" alt="기존 모닝글로리 첫 접속 화면. 여섯 개의 링크 상자가 있다">
+                            <p class="caption">기존 첫 화면. 여섯 갈래 중 하나를 골라야 시작됩니다 (2026년 12월 캡처)</p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 설계 · 사용 흐름 -->
+                <!-- 해결 -->
                 <div class="sec gray">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">설계 · 사용 흐름</p>
+                            <p class="sec-label">해결</p>
                             <p class="sec-title">먼저, 흩어진 입구를 하나로 모았습니다</p>
-                            <p class="sec-desc">어디로 들어갈지 고르는 단계를 없앴습니다. 메인에 들어오면 쇼핑몰과 결제까지 한 줄로 이어져요.</p>
                         </div>
-                        <div class="sec-content row">
-                            <div class="col-6 flow up">
-                                <p class="flow-name">기존</p>
-                                <div class="branch">
-                                    <p>접속</p>
-                                    <ul>
-                                        <li>홈페이지 한국어</li>
-                                        <li>홈페이지 영어</li>
-                                        <li>쇼핑몰</li>
-                                        <li>인스타그램</li>
-                                        <li>네이버 카페</li>
-                                        <li>페이스북</li>
-                                    </ul>
-                                </div>
+                        <div class="sec-content short">
+                            <div class="flow up">
+                                <p class="flow-num"><strong>6</strong>갈래 중에 고르기</p>
+                                <ul>
+                                    <li>홈페이지 한국어</li>
+                                    <li>홈페이지 영어</li>
+                                    <li>쇼핑몰</li>
+                                    <li>인스타그램</li>
+                                    <li>네이버 카페</li>
+                                    <li>페이스북</li>
+                                </ul>
                             </div>
-                            <div class="col-6 flow after up">
-                                <p class="flow-name">리뉴얼</p>
+                            <div class="flow after up">
+                                <p class="flow-num"><strong>1</strong>길로 이어서</p>
                                 <ol>
                                     <li>메인</li>
                                     <li>쇼핑몰</li>
@@ -879,13 +1397,32 @@
                     </div>
                 </div>
 
-                <!-- 설계 · 정보 구조 -->
+                <!-- 전과 후 -->
                 <div class="sec">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">설계 · 정보 구조</p>
-                            <p class="sec-title">일곱 개 메뉴를 다섯 개로</p>
-                            <p class="sec-desc">인재 채용과 재무정보는 회사소개로, 가맹점 안내는 사업안내로 옮겼습니다. 기존 메뉴에 없던 쇼핑몰은 가운데에 넣었어요.</p>
+                            <p class="sec-label">전과 후</p>
+                            <p class="sec-title">손잡이를 밀어 비교해 보세요</p>
+                        </div>
+                        <div class="sec-content slide up zoom">
+                            <img draggable="false" src="./images/morningglory/main-full.jpg" width="1100" height="3570"
+                                alt="리뉴얼한 메인 화면. 큰 사진과 문장 하나로 시작한다">
+                            <img class="slide-old" draggable="false" src="./images/morningglory/origin-home.jpg"
+                                width="1200" height="686" alt="기존 홈페이지. 작은 상자에 매장, 보도자료, 공지가 나뉘어 있다">
+                            <span class="slide-name">기존</span>
+                            <span class="slide-name new">리뉴얼</span>
+                            <input type="range" min="0" max="100" value="50" aria-label="기존 화면과 리뉴얼 화면 비교">
+                            <span class="slide-bar" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 메뉴 -->
+                <div class="sec gray">
+                    <div class="inner">
+                        <div class="up">
+                            <p class="sec-label">메뉴</p>
+                            <p class="sec-title">일곱 개 메뉴를 다섯 개로, 쇼핑몰은 한가운데로</p>
                         </div>
                         <ul class="sec-content ia five">
                             <li class="up">
@@ -939,47 +1476,40 @@
                     </div>
                 </div>
 
-                <!-- 디자인 · 기준 -->
-                <div class="sec gray">
+                <!-- 컬러 -->
+                <div class="sec">
                     <div class="inner">
                         <div class="up">
-                            <p class="sec-label">디자인 · 기준</p>
+                            <p class="sec-label">컬러</p>
                             <p class="sec-title">색은 셋, 글꼴은 하나</p>
-                            <p class="sec-desc">페이지마다 달랐던 색과 분위기를 하나로 맞췄습니다. 네이비를 중심에 두고, 아이보리는 바탕에, 하늘빛은 눈에 띄어야 하는 곳에만
-                                썼어요.</p>
                         </div>
-                        <ul class="sec-content row swatches up">
-                            <li class="col-6" style="--c: #1B365D; --on: #FFFFFF"><strong>메인</strong>#1B365D<span>제목,
-                                    버튼, 푸터</span></li>
-                            <li class="col-3" style="--c: #F5F3EC; --on: #1A1D24"><strong>서브</strong>#F5F3EC<span>섹션
-                                    바탕</span></li>
-                            <li class="col-3" style="--c: #8CA5DD; --on: #1A1D24"><strong>포인트</strong>#8CA5DD<span>선,
-                                    배지, 강조</span></li>
+                        <ul class="sec-content row swatches tall">
+                            <li class="col-6 up" style="--c: #1B365D; --on: #FFFFFF"><strong>#1B365D</strong>브랜드 신뢰감을 잡는
+                                딥 네이비<br>제목, 버튼, 푸터<b>Pretendard</b></li>
+                            <li class="col-3 up" style="--c: #F5F3EC; --on: #1A1D24"><strong>#F5F3EC</strong>노트 종이처럼 눈이
+                                편안한 아이보리<br>섹션 바탕</li>
+                            <li class="col-3 up" style="--c: #8CA5DD; --on: #1A1D24"><strong>#8CA5DD</strong>강조할 곳에만 아껴
+                                쓴 스카이블루<br>선, 배지</li>
                         </ul>
-                        <div class="sec-content row middle font-row up">
-                            <p class="col-6 font-name">Pretendard</p>
-                            <p class="col-6">화면 폭 1920px, 콘텐츠 폭 1440px, 좌우 여백 240px. 섹션 위아래 여백은 모두 같은 값을 씁니다.</p>
-                        </div>
+                        <p class="caption">레이아웃 1920px 기준 · 본문 컨테이너 1440px. 입구부터 결제까지 네 페이지에 같은 기준을 썼습니다.</p>
                     </div>
                 </div>
 
-                <!-- 화면 · 메인 -->
-                <div class="sec">
+                <!-- 메인 화면 -->
+                <div class="sec gray">
                     <div class="inner row middle">
-                        <div class="col-6">
-                            <div class="up">
-                                <p class="sec-label">화면 · 메인</p>
-                                <p class="sec-title">브랜드와 쇼핑을<br>한 페이지에 담았습니다</p>
-                            </div>
-                            <ul class="sec-content lines up">
-                                <li><strong>첫 화면에서 바로 브랜드</strong>갈림길 대신 큰 사진과 문장 하나로 시작합니다.</li>
-                                <li><strong>이야기 다음에 상품</strong>브랜드 소개 아래에 여섯 가지 상품 분류를 두어, 구경이 쇼핑으로 이어집니다.</li>
-                                <li><strong>독도 에디션은 그대로</strong>기존 메인 배너의 독도 이야기는 꼭 남겨야 할 브랜드의 가치라고 생각했어요. 새 디자인으로 옮겨
-                                    담았습니다.</li>
-                                <li><strong>소식은 읽히게</strong>잘려 있던 보도자료와 공지를 제목이 다 보이는 목록으로 바꿨습니다.</li>
-                            </ul>
+                        <div class="col-5 up left">
+                            <p class="sec-label">메인 화면</p>
+                            <p class="big-title">브랜드와 쇼핑을<br>한 페이지에</p>
+                            <ol class="order">
+                                <li>큰 사진과 문장 하나</li>
+                                <li>브랜드 이야기</li>
+                                <li>여섯 가지 상품 분류</li>
+                                <li>독도 에디션</li>
+                                <li>제목이 다 보이는 소식</li>
+                            </ol>
                         </div>
-                        <div class="col-6 up">
+                        <div class="col-7 up right">
                             <div class="long-page">
                                 <img src="./images/morningglory/main-full.jpg" width="1100" height="3570"
                                     alt="모닝글로리 메인 페이지 전체. 첫 화면, 브랜드 소개, 상품 분류, 독도 에디션, 소식 순서로 이어진다">
@@ -987,54 +1517,37 @@
                                         <path d="M12 4v16M5 13l7 7 7-7" />
                                     </svg></span>
                             </div>
-                            <p class="caption">마우스를 위쪽이나 아래쪽에 올리면 그 방향으로 빠르게 움직입니다.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- 화면 · 구매 흐름 1 -->
-                <div class="sec gray">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">화면 · 구매 흐름</p>
-                            <p class="sec-title">찾고, 고르고</p>
-                            <p class="sec-desc">보기만 하는 시안이 아니라 실제로 눌러 볼 수 있게 만들었어요. 결제만 예시입니다.</p>
+                <!-- 구매 흐름 -->
+                <div class="sec result buy-stage">
+                    <div class="inner row middle">
+                        <div class="col-4 up left">
+                            <p class="sec-label">구매 흐름</p>
+                            <p class="sec-title">찾고, 고르고, 담고,<br>주문하기까지</p>
+                            <ol class="stage-list">
+                                <li><button type="button"><strong>1. 검색</strong>치는 동안 결과와 가격이 바로</button></li>
+                                <li><button type="button"><strong>2. 상품 상세</strong>수량을 바꾸면 금액도 함께</button></li>
+                                <li><button type="button"><strong>3. 장바구니</strong>새로고침해도 그대로</button></li>
+                                <li><button type="button"><strong>4. 주문 · 결제</strong>빠뜨린 칸 바로 아래에 안내</button></li>
+                            </ol>
                         </div>
-                        <ol class="sec-content row buy">
-                            <li class="col-6 up">
-                                <img src="./images/morningglory/flow-search.jpg" width="1200" height="542"
-                                    alt="검색창에 노트를 입력하자 상품 다섯 개가 바로 나오는 화면">
-                                <p class="shot-text"><strong>1. 검색</strong>입력하는 동안 결과와 가격이 바로 나옵니다.</p>
-                            </li>
-                            <li class="col-6 up">
-                                <img src="./images/morningglory/flow-detail.jpg" width="1200" height="567"
-                                    alt="상품 상세 화면. 사진, 가격, 수량, 담기와 구매 버튼">
-                                <p class="shot-text"><strong>2. 상품 상세</strong>수량을 바꾸면 총 금액이 함께 바뀝니다.</p>
-                            </li>
-                        </ol>
-                    </div>
-                </div>
-
-                <!-- 화면 · 구매 흐름 2 -->
-                <div class="sec gray">
-                    <div class="inner">
-                        <div class="up">
-                            <p class="sec-label">화면 · 구매 흐름</p>
-                            <p class="sec-title">담고, 주문하기까지</p>
-                            <p class="sec-desc">사려던 마음이 중간에 끊기지 않도록, 다른 화면으로 옮겨 가거나 처음부터 다시 적는 일을 줄였습니다.</p>
+                        <div class="col-8 stage up right">
+                            <video src="./video/mg-search.mp4" poster="./images/morningglory/flow-search.jpg"
+                                width="1200" height="600" muted playsinline preload="none"
+                                aria-label="검색창에 노트를 입력하자 상품과 가격이 바로 나오는 장면"></video>
+                            <video src="./video/mg-detail.mp4" poster="./images/morningglory/flow-detail.jpg"
+                                width="1200" height="600" muted playsinline preload="none"
+                                aria-label="상품 상세에서 수량을 바꾸자 총 금액이 함께 바뀌는 장면"></video>
+                            <video src="./video/mg-cart.mp4" poster="./images/morningglory/flow-cart.jpg" width="1200"
+                                height="600" muted playsinline preload="none"
+                                aria-label="장바구니에 담자 오른쪽에서 패널이 열리고 수량을 바꾸는 장면"></video>
+                            <video src="./video/mg-order.mp4" poster="./images/morningglory/flow-order.jpg" width="1200"
+                                height="600" muted playsinline preload="none"
+                                aria-label="빈칸으로 결제를 누르자 칸 아래에 안내가 나오고, 이름을 적자 안내가 사라지는 장면"></video>
                         </div>
-                        <ol class="sec-content row buy" start="3">
-                            <li class="col-6 up">
-                                <img src="./images/morningglory/flow-cart.jpg" width="1200" height="630"
-                                    alt="오른쪽에서 열린 장바구니 패널">
-                                <p class="shot-text"><strong>3. 장바구니</strong>보던 화면 옆에서 열리고, 새로고침해도 담은 상품이 남아 있어요.</p>
-                            </li>
-                            <li class="col-6 up">
-                                <img src="./images/morningglory/flow-order.jpg" width="1200" height="630"
-                                    alt="주문 화면. 비어 있는 칸 아래에 빨간 안내가 보인다">
-                                <p class="shot-text"><strong>4. 주문 · 결제</strong>빠뜨린 칸 바로 아래에 무엇을 적을지 알려줍니다.</p>
-                            </li>
-                        </ol>
                     </div>
                 </div>
 
@@ -1067,7 +1580,7 @@
                                 <ul>
                                     <li>카테고리, 정렬, 더 보기</li>
                                     <li>검색 미리보기</li>
-                                    <li>새로고침해도 남는 장바구니</li>
+                                    <li>localStorage 장바구니</li>
                                 </ul>
                                 <a href="https://riverhate201-source.github.io/Re-morningglory/shop.html"
                                     target="_blank" rel="noopener">쇼핑몰 열기</a>
@@ -1078,7 +1591,7 @@
                                 <p class="shot-text"><strong>상품 상세</strong>detail.html</p>
                                 <ul>
                                     <li>상품 번호로 내용 채우기</li>
-                                    <li>수량에 따른 금액 계산</li>
+                                    <li>수량별 금액 실시간 계산</li>
                                     <li>장바구니 담기, 바로 구매</li>
                                 </ul>
                                 <a href="https://riverhate201-source.github.io/Re-morningglory/detail.html?id=p01"
@@ -1089,8 +1602,8 @@
                                     alt="주문 결제 페이지">
                                 <p class="shot-text"><strong>주문 · 결제</strong>order.html</p>
                                 <ul>
-                                    <li>주문 상품과 배송비 계산</li>
-                                    <li>빈칸 바로 아래에 안내</li>
+                                    <li>배송비 자동 계산</li>
+                                    <li>빈칸 아래 인라인 안내</li>
                                     <li>주문 완료 화면</li>
                                 </ul>
                                 <p class="pages-note">상세에서 ‘바로 구매’를 누르면 열려요</p>
@@ -1136,101 +1649,95 @@
                     <div class="inner">
                         <div class="up">
                             <p class="sec-label">돌아보며</p>
-                            <p class="sec-title">흩어져 있던 것을 하나로 모은 3주</p>
-                            <p class="sec-desc">갈 곳을 고르게 하던 사이트를, 들어오면 바로 둘러보고 살 수 있는 사이트로 바꿨습니다.</p>
+                            <p class="big-title">예쁘게 바꾸는 것보다<br>길을 정리하는 일이 먼저였습니다</p>
+                            <p class="big-desc">입구와 메뉴를 정하고 나니 디자인도 한 방향으로 모였습니다.</p>
                         </div>
-                        <ul class="sec-content three stats">
-                            <li class="up"><strong>6 → 1</strong>처음 마주하는 입구</li>
-                            <li class="up"><strong>7 → 5</strong>상단 메뉴</li>
-                            <li class="up"><strong>4페이지</strong>메인에서 결제까지 직접 구현</li>
-                        </ul>
-                        <ul class="sec-content three lines-col">
-                            <li class="up"><strong>배운 점</strong>예쁘게 바꾸는 것보다 길을 정리하는 일이 먼저였습니다. 입구와 메뉴를 정하고 나니 디자인도 한
-                                방향으로 모였어요.</li>
-                            <li class="up"><strong>아쉬운 점</strong>실제 고객에게 써 보게 하지는 못했습니다. 정말 찾기 쉬워졌는지는 아직 제 판단에 머물러 있어요.
-                            </li>
-                            <li class="up"><strong>다음에 할 일</strong>처음 온 사람에게 노트 한 권을 사 보게 하고, 어디에서 멈추는지 지켜보고 싶습니다.</li>
-                        </ul>
+                        <!-- 엉킨 선이 풀리며 다섯 화면을 한 길로 잇는 그림 -->
+                        <div class="path up">
+                            <svg class="path-line" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+                                <path pathLength="1"
+                                    d="M4 60C20 4 84 8 76 52S8 92 20 40 96 12 100 56 44 100 40 60 72 20 88 44 60 84 134 80H1306" />
+                            </svg>
+                            <ol>
+                                <li><img src="./images/morningglory/main-full.jpg" width="1100" height="3570"
+                                        alt="모닝글로리 첫 화면">첫 화면</li>
+                                <li><img src="./images/morningglory/flow-search.jpg" width="1200" height="542"
+                                        alt="검색창에 추천 상품이 뜬 화면">검색</li>
+                                <li><img src="./images/morningglory/flow-detail.jpg" width="1200" height="567"
+                                        alt="상품 상세 화면">상품 상세</li>
+                                <li><img src="./images/morningglory/flow-cart.jpg" width="1200" height="630"
+                                        alt="장바구니가 옆에서 열린 화면">장바구니</li>
+                                <li><img src="./images/morningglory/flow-order.jpg" width="1200" height="630"
+                                        alt="주문서 작성 화면">주문</li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </section>
 
         <!-- 03 아카이브 -->
         <section id="archive" class="archive">
 
-            <!-- 웹, 영상 -->
-            <div class="sec">
+            <!-- 포스터, 리플렛 -->
+            <div class="sec full photo">
+                <div class="scene"><img src="./images/life/leaflet.webp" width="1920" height="1080"
+                        alt="햇살이 드는 나무 선반 위에 액자에 넣은 교육원 홍보 포스터와 세워 둔 리플렛"></div>
                 <div class="inner">
-                    <div class="up">
-                        <p class="sec-label">ARCHIVE · 웹과 영상</p>
-                        <h2 class="sec-title">아카이브</h2>
-                        <p class="sec-desc">웹 실습부터 영상, 포스터, 인쇄물까지. 배우면서 하나씩 만들어 온 작업입니다.</p>
+                    <div class="photo-text up">
+                        <p class="sec-label">ARCHIVE · 포스터와 리플렛</p>
+                        <h2 class="big-title">한눈에,<br>그리고<br>차근차근</h2>
+                        <p class="work-prize"><span>포스터 최우수상</span><span>리플렛 우수상</span></p>
+                        <p class="sec-desc">교내 공모전 수상작입니다. 같은 내용을 포스터는 한눈에, 리플렛은 차근차근 읽히게 나눴어요.</p>
+                        <p class="photo-link"><a href="./images/archive/edu-poster.jpg" target="_blank">포스터 크게</a><a
+                                href="./images/archive/edu-leaflet-1.jpg" target="_blank">리플렛 겉면</a><a
+                                href="./images/archive/edu-leaflet-2.jpg" target="_blank">리플렛 안쪽</a></p>
                     </div>
-                    <ul class="sec-content row works">
-                        <li class="col-6 up">
-                            <a class="work-box" href="https://riverhate201-source.github.io/tr04/" target="_blank"
-                                rel="noopener">
-                                <img class="fill-box" src="./images/archive/hyundai.jpg" width="1300" height="682"
-                                    alt="현대엘리베이터 웹페이지 실습작. 야경 사진 위에 큰 영문 제목이 있는 첫 화면">
-                            </a>
-                            <p class="shot-text"><strong>현대엘리베이터 웹페이지</strong>퍼블리싱 실습. 기업 사이트의 레이아웃을 분석하고 코드로 옮겼습니다.</p>
-                            <a class="work-link" href="https://riverhate201-source.github.io/tr04/" target="_blank"
-                                rel="noopener">사이트 열기</a>
-                        </li>
-                        <li class="col-6 up">
-                            <div class="work-box">
-                                <video class="fill-box" controls preload="none" playsinline
-                                    poster="./images/archive/pink-cover.jpg" src="./video/whats-your-pink.mp4"
-                                    aria-label="What’s your pink? 향수 콘셉트 영상, 45초"></video>
-                            </div>
-                            <p class="shot-text"><strong>What’s your pink?</strong>향수 콘셉트 영상, 45초. 지하철의 무채색 하루가 분홍빛 파티로
-                                바뀝니다. 생성형 AI로 장면을 만들고 직접 편집했어요.</p>
-                        </li>
-                    </ul>
                 </div>
             </div>
 
-            <!-- 포스터, 인쇄물 -->
-            <div class="sec gray">
+            <!-- 전자파 포스터 -->
+            <div class="sec full photo">
+                <div class="scene"><img src="./images/life/emf.webp" width="1920" height="1080"
+                        alt="조명이 비추는 전시장 벽에 나란히 걸린 전자파 포스터 두 장"></div>
                 <div class="inner">
-                    <div class="up">
-                        <p class="sec-label">ARCHIVE · 포스터와 인쇄물</p>
-                        <p class="sec-title">한눈에 읽히는 한 장</p>
+                    <div class="photo-text up">
+                        <p class="sec-label">ARCHIVE · 공모전 포스터</p>
+                        <p class="big-title">두려움보다<br>확인이<br>먼저입니다</p>
+                        <p class="work-prize"><span>생활 속의 전자파 공모전 출품</span></p>
+                        <p class="sec-desc">하나는 QR코드를 도시의 건물로, 하나는 막연한 두려움과 사실을 두 장의 그림으로 표현했습니다.</p>
+                        <p class="photo-link"><a href="./images/archive/emf-1.jpg" target="_blank">첫 번째 크게</a><a
+                                href="./images/archive/emf-2.jpg" target="_blank">두 번째 크게</a></p>
                     </div>
-                    <ul class="sec-content row works">
-                        <li class="col-6 up">
-                            <div class="work-box">
-                                <a href="./images/archive/edu-poster.jpg" target="_blank"><img
-                                        src="./images/archive/edu-poster.jpg" width="900" height="1271"
-                                        alt="동성인재개발교육원 제과제빵, 유튜브 영상편집 고교위탁 홍보 포스터"></a>
-                                <div class="work-pair">
-                                    <a href="./images/archive/edu-leaflet-1.jpg" target="_blank"><img
-                                            src="./images/archive/edu-leaflet-1.jpg" width="1300" height="925"
-                                            alt="홍보 리플렛 바깥 면. 사선으로 놓인 큰 제목"></a>
-                                    <a href="./images/archive/edu-leaflet-2.jpg" target="_blank"><img
-                                            src="./images/archive/edu-leaflet-2.jpg" width="1300" height="925"
-                                            alt="홍보 리플렛 안쪽 면. 과정 안내와 장점 다섯 가지"></a>
-                                </div>
-                            </div>
-                            <p class="work-prize"><span>포스터 최우수상</span><span>리플렛 우수상</span></p>
-                            <p class="shot-text"><strong>교육원 홍보 포스터 · 리플렛</strong>교내 공모전 수상작. 포스터는 한눈에, 리플렛은 차근차근 읽히도록
-                                같은 내용을 다르게 나눠 담았습니다.</p>
-                        </li>
-                        <li class="col-6 up">
-                            <div class="work-box">
-                                <a href="./images/archive/emf-1.jpg" target="_blank"><img
-                                        src="./images/archive/emf-1.jpg" width="900" height="1173"
-                                        alt="막연한 두려움보다 확인이 먼저입니다. QR코드를 도시의 건물로 그린 전자파 포스터"></a>
-                                <a href="./images/archive/emf-2.jpg" target="_blank"><img
-                                        src="./images/archive/emf-2.jpg" width="900" height="1173"
-                                        alt="어느 쪽이 진짜 모습일까요. 이젤 위 두 그림을 비교하는 전자파 포스터"></a>
-                            </div>
-                            <p class="work-prize"><span>공모전 출품</span></p>
-                            <p class="shot-text"><strong>생활 속의 전자파 포스터</strong>QR코드를 도시의 건물로, 막연한 두려움과 사실을 두 장의 그림으로 표현한
-                                두 가지 안입니다.</p>
-                        </li>
-                    </ul>
+                </div>
+            </div>
+
+            <!-- 영상 -->
+            <div class="sec full photo">
+                <div class="scene tv">
+                    <img src="./images/life/pink.webp" width="1920" height="1080" alt="어두운 상영관의 큰 스크린으로 영상을 상영하는 모습">
+                    <!-- 영상 빛이 좌석과 벽에 비치는 부분 -->
+                    <div class="hall-light" aria-hidden="true">
+                        <canvas width="16" height="9"></canvas>
+                        <img src="./images/life/pink-light.webp" width="1680" height="945" alt="스크린 빛이 좌석과 벽에 닿는 자리">
+                    </div>
+                    <div class="movie">
+                        <video preload="none" playsinline poster="./images/archive/pink-cover.jpg"
+                            src="./video/whats-your-pink.mp4" aria-label="What’s your pink? 향수 콘셉트 영상, 45초"></video>
+                        <button class="movie-play" type="button" aria-label="영상 재생"><svg viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <path d="M8 5l11 7-11 7z" />
+                            </svg></button>
+                    </div>
+                </div>
+                <div class="inner">
+                    <div class="photo-text up">
+                        <p class="sec-label">ARCHIVE · 영상</p>
+                        <p class="big-title">What’s<br>your pink?</p>
+                        <p class="work-prize"><span>45초</span><span>Midjourney</span><span>직접 편집</span></p>
+                        <p class="sec-desc">지하철의 무채색 하루가 분홍빛 파티로 바뀌는 향수 콘셉트 영상입니다.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1238,59 +1745,90 @@
         <!-- 04 소개 -->
         <section id="about" class="about">
             <div class="sec">
-                <div class="inner">
-                    <div class="up">
+                <div class="inner row middle">
+                    <div class="col-5 up left">
                         <p class="sec-label">ABOUT</p>
-                        <h2 class="sec-title">다음 불편함을 찾고 있습니다</h2>
-                        <p class="sec-desc">화면을 그리고, 그 화면을 직접 코드로 옮기는 웹디자이너 겸 퍼블리셔 김예은입니다.</p>
+                        <h2 class="big-title">다음 불편함을<br>찾고 있습니다</h2>
+                        <p class="big-desc">화면을 그리고 직접 코드로 옮기는<br>웹디자이너 · 퍼블리셔 <strong>김예은</strong>입니다</p>
                         <div class="btns">
                             <button class="btn navy copy-mail" type="button"
                                 data-mail="riverhate201@gmail.com">riverhate201@gmail.com</button>
                             <a class="btn line" href="https://github.com/riverhate201-source" target="_blank"
                                 rel="noopener">GitHub</a>
+                            <!-- <a class="btn line" href="./resume.pdf" download>이력서 PDF</a> -->
                         </div>
-                        <p class="blind copy-msg" role="status"></p>
+
                     </div>
-                    <div class="sec-content row profile">
-                        <div class="col-3 up">
-                            <p class="small-title">할 수 있는 일</p>
-                            <ul>
-                                <li><strong>퍼블리싱 · 프론트엔드</strong>HTML5, CSS3, JavaScript, jQuery</li>
-                                <li><strong>UI/UX · 그래픽 · 영상</strong>Figma, Photoshop, Illustrator, Premiere Pro, After
-                                    Effects, CapCut</li>
-                                <li><strong>AI 협업</strong>아이디어와 예외 상황 설계, GitHub Actions 자동화</li>
+                    <div class="col-7 bio">
+                        <div class="up">
+                            <p class="bio-name">AWARDS</p>
+                            <ul class="line-list">
+                                <li><strong>최우수상</strong>교내 포스터 공모전</li>
+                                <li><strong>우수상</strong>교내 리플렛 공모전</li>
+                                <li><strong>출품</strong>2026 하이라이트TV AI 공모전</li>
+                                <li><strong>출품</strong>생활 속의 전자파 공모전</li>
                             </ul>
                         </div>
-                        <div class="col-3 up">
-                            <p class="small-title">자격증</p>
-                            <ul>
-                                <li><strong>웹디자인개발기능사</strong>한국산업인력공단, 2026.10</li>
-                                <li><strong>GTQ 1급</strong>한국생산성본부, 2026.10</li>
-                                <li><strong>GTQ 2급</strong>한국생산성본부, 2026.06</li>
+                        <div class="up">
+                            <p class="bio-name">EDUCATION · LICENSE</p>
+                            <ul class="line-list">
+                                <li><strong>학력</strong>진해여자고등학교 졸업</li>
+                                <li><strong>교육</strong>동성인재개발교육원 UI/UX 웹콘텐츠 · 영상편집</li>
+                                <li><strong>2026.10</strong>웹디자인개발기능사</li>
+                                <li><strong>2026.10</strong>GTQ 1급</li>
                             </ul>
                         </div>
-                        <div class="col-3 up">
-                            <p class="small-title">수상 · 공모전</p>
+                        <div class="skills up">
+                            <p class="bio-name">SKILLS</p>
                             <ul>
-                                <li><strong>교내 포스터 · 리플렛 공모전</strong>포스터 최우수상, 리플렛 우수상</li>
-                                <li><strong>2026 하이라이트TV AI 공모전</strong>영상 부문 출품</li>
-                                <li><strong>생활 속의 전자파 공모전</strong>포스터 부문 출품</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/figma/figma-original.svg"
+                                            width="48" height="48" alt="Figma 아이콘"></span>Figma</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/photoshop/photoshop-original.svg"
+                                            width="48" height="48" alt="Photoshop 아이콘"></span>Photoshop</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/illustrator/illustrator-original.svg"
+                                            width="48" height="48" alt="Illustrator 아이콘"></span>Illustrator</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/premierepro/premierepro-original.svg"
+                                            width="48" height="48" alt="Premiere Pro 아이콘"></span>Premiere Pro</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/aftereffects/aftereffects-original.svg"
+                                            width="48" height="48" alt="After Effects 아이콘"></span>After Effects</li>
+                                <li style="--p: 100%"><span><img src="./images/tools/capcut.png" width="48" height="48"
+                                            alt="CapCut 아이콘"></span>CapCut</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/html5/html5-original.svg"
+                                            width="48" height="48" alt="HTML5 아이콘"></span>HTML5</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/css3/css3-original.svg"
+                                            width="48" height="48" alt="CSS3 아이콘"></span>CSS3</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/javascript/javascript-original.svg"
+                                            width="48" height="48" alt="JavaScript 아이콘"></span>JavaScript</li>
+                                <li style="--p: 100%"><span><img
+                                            src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/jquery/jquery-original.svg"
+                                            width="48" height="48" alt="jQuery 아이콘"></span>jQuery</li>
                             </ul>
-                        </div>
-                        <div class="col-3 up">
-                            <p class="small-title">학력 · 교육</p>
-                            <ul>
-                                <li><strong>진해여자고등학교</strong>졸업</li>
-                                <li><strong>동성인재개발교육원</strong>UI/UX 스마트웹콘텐츠 유튜브(SNS) 영상편집 제작 과정</li>
-                            </ul>
+                            <div class="ai-tools">
+                                <strong>AI 협업</strong>
+                                <ul>
+                                    <li><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/openai.svg"
+                                            width="28" height="28" alt="ChatGPT 아이콘">ChatGPT</li>
+                                    <li><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/gemini-color.svg"
+                                            width="28" height="28" alt="Gemini 아이콘">Gemini</li>
+                                    <li><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg"
+                                            width="28" height="28" alt="Claude 아이콘">Claude</li>
+                                    <li><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.107.0/icons/midjourney.svg"
+                                            width="28" height="28" alt="Midjourney 아이콘">Midjourney</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- 04 소개 : 5단계에서 여기에 -->
-        <section id="about" class="about"></section>
 
     </main>
 
@@ -1301,9 +1839,11 @@
                 <svg class="logo-mark" viewBox="0 0 42 24" aria-hidden="true">
                     <path d="M2 20C10 20 19 17 19 9.5 19 5.5 16.6 3 13.5 3S8 5.5 8 9.5C8 17 17 20 25 20H40" />
                 </svg>
-                © 2027 KIM YE-EUN
+                © 2027 KIM YE-EUN PORTFOLIO
             </p>
-            <p>모닝글로리, 현대엘리베이터, Dior 작업은 각 브랜드와 무관한 비상업 개인 작업입니다.</p>
+            <p>모닝글로리, Dior 작업은 각 브랜드와 무관한 비상업 개인 작업입니다.<br>목업 화분 3D 모델: © Darmstadt Graphics Group GmbH, <a
+                    href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
+                크기를 바꿔 사용</p>
         </div>
     </footer>
 
