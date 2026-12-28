@@ -2644,19 +2644,28 @@ button:focus-visible {
     }
 }
 
-/* 모바일: 메뉴가 로고 아래 줄로 내려감 */
-@media (max-width: 759px) {
+/* 모바일: 메뉴가 로고 아래 줄로 내려가고, 양 끝 라인에 맞춤 */
+@media (max-width: 599px) {
     :root {
         --header-h: 104px;
     }
 
     .header-inner {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
     }
 
     .gnb {
         margin-left: calc(var(--pad) * -1);
+    }
+
+    .gnb ul {
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .gnb a {
+        font-size: clamp(12px, 3.6vw, 14px);
     }
 }
 
@@ -5013,9 +5022,15 @@ button:focus-visible {
     background: none;
 }
 
+.toc-thumb {
+    display: block;
+    height: 96px;
+    overflow: hidden;
+}
+
 .toc img {
-    clip-path: inset(0);
-    transition: transform .48s cubic-bezier(.3, .8, .25, 1), clip-path .48s cubic-bezier(.3, .8, .25, 1);
+    transition: transform .48s cubic-bezier(.3, .8, .25, 1);
+    will-change: transform;
 }
 
 .toc a p:not(.toc-num) strong {
@@ -5029,7 +5044,6 @@ button:focus-visible {
 
 .toc a:hover img {
     transform: scale(1.08);
-    clip-path: inset(3.7%);
 }
 
 .toc a:hover p:not(.toc-num) strong {
@@ -6607,5 +6621,73 @@ html {
     .footer-inner {
         padding-top: 16px;
         padding-bottom: 16px;
+    }
+}
+
+/* 문제 2: 화면 끝에 1px 틈이 생기지 않게 조금 넘치게 덮기 */
+.dizzy::before {
+    inset: 0 -4px -4px;
+}
+
+.dizzy-man {
+    top: 4px;
+}
+
+/* 인트로: 태블릿, 휴대폰은 큰 글자와 아래 글이 차례로 쌓여서 겹치지 않게 */
+@media (max-width: 1039px) {
+    .intro {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: max(520px, calc(100vh - var(--header-h)));
+        min-height: max(520px, calc(100svh - var(--header-h)));
+        padding: 24px 0 clamp(32px, 4.4vw, 64px);
+    }
+
+    .intro-word {
+        position: relative;
+        top: auto;
+        left: auto;
+        flex: none;
+        margin: auto;
+    }
+
+    .intro-bottom {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        flex: none;
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 479px) {
+    .intro-name {
+        font-size: 14px;
+    }
+}
+
+/* 목차: 맨 위와 맨 아래 선 없애기 */
+.toc li:first-child {
+    border-top: 0;
+}
+
+.toc li:last-child {
+    border-bottom: 0;
+}
+
+/* 넓은 화면: 첫 사진을 네이비 명함 윗변에 맞추기 */
+@media (min-width: 900px) {
+    .toc li:first-child a {
+        padding-top: 0;
+    }
+}
+
+/* 높이가 낮은 노트북: 명함 안쪽 여백 */
+@media (min-width: 900px) and (max-height: 760px) {
+    .card {
+        padding-top: 24px;
+        padding-bottom: 24px;
     }
 }
