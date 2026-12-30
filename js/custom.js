@@ -77,7 +77,19 @@ if (upItems.length) {
             });
         }, { rootMargin: '0px' });
 
-        upItems.forEach(function (item) { observer.observe(item); });
+        // 선이 이어지는 그림은 화면 안으로 더 들어온 뒤에 시작
+        const lineObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('show');
+                lineObserver.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -25% 0px' });
+
+        upItems.forEach(function (item) {
+            if (item.matches('.joins, .path')) lineObserver.observe(item);
+            else observer.observe(item);
+        });
     } else {
         upItems.forEach(function (item) { item.classList.add('show'); });
     }
@@ -187,6 +199,20 @@ if (header.length && pageItems.length) {
             moving = true;
             setTimeout(function () { moving = false; }, 900);  // 문장을 읽을 틈
             return;
+        }
+
+
+        // 메뉴 장면: 기존 메뉴가 보이면 휠 한 번에 새 메뉴로, 그다음에 넘어감
+        const oldMenus = document.querySelectorAll('.menu-move:not(.go)');
+        const toNew = document.querySelectorAll('.menu-move:not(.go) [data-view="new"]');
+        if (direction > 0 && oldMenus.length && toNew.length) {
+            const menuTop = oldMenus[0].closest('.sec').getBoundingClientRect().top - header[0].offsetHeight;
+            if (Math.abs(menuTop) < view / 2) {
+                toNew[0].click();
+                moving = true;
+                setTimeout(function () { moving = false; }, 900);  // 메뉴가 옮겨 갈 틈
+                return;
+            }
         }
 
         if (direction > 0) {
@@ -1031,6 +1057,7 @@ if (doorBoxes.length && 'IntersectionObserver' in window) {
 
         // 문 하나를 기웃거리고 생각 하나 띄우기. 여섯 개가 다 차면 잠시 뒤 처음부터
         function lookAt(index) {
+            // 지우는 부분
             if (index === thinks.length) {
                 timer = setTimeout(function () {
                     thinks.forEach(function (think) { think.classList.remove('on'); });
@@ -1180,8 +1207,8 @@ if (helpBoxes.length && 'IntersectionObserver' in window) {
         function play(index) {
             stop();
             if (index === 0) reset();
-            turn(index, 900);
-            timers.push(setTimeout(function () { play((index + 1) % cards.length); }, 4400));
+            turn(index, 1400);
+            timers.push(setTimeout(function () { play((index + 1) % cards.length); }, 3400));
         }
 
         // 사람을 누르면 그 사람부터 이어서 보기
@@ -1225,3 +1252,136 @@ if (helpBoxes.length && 'IntersectionObserver' in window) {
     });
 }
 
+/* =========================
+   27. 모보: 기능이 큰 글자 위에 쌓이다가 떨어짐 (.turn)
+   떨어지고 부딪히는 계산은 Matter.js가 함
+========================= */
+const turnBoxes = document.querySelectorAll('.turn');
+
+if (turnBoxes.length && window.Matter && 'IntersectionObserver' in window) {
+    const calmTurn = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wideTurn = window.matchMedia('(min-width: 900px)');
+
+    turnBoxes.forEach(function (box) {
+        const areas = box.querySelectorAll('.turn-more');
+        const chips = box.querySelectorAll('.turn-more li');
+        const texts = box.querySelectorAll('.turn-big');
+        if (!areas.length || !chips.length || !texts.length || calmTurn.matches) return;
+        box.classList.add('fall');
+
+        // 떨어지는 가로 자리 (글자 가운데에서 글자 너비의 몇 배만큼 옆인지)
+        const spots = [-.12, .14, -.3, .3, 0, -.2, .22, -.4, .4, .06, -.32, .34];
+        let frame = 0;
+
+        function stop() {
+            cancelAnimationFrame(frame);
+            chips.forEach(function (chip) { chip.classList.remove('on'); });
+        }
+
+        function start() {
+            stop();
+            const area = areas[0].getBoundingClientRect();
+            const engine = Matter.Engine.create({ enableSleeping: true });
+            const solid = { isStatic: true, friction: .5 };
+
+            function addWall(x, y, w, h) {
+                Matter.Composite.add(engine.world, Matter.Bodies.rectangle(x + w / 2, y + h / 2, w, h, solid));
+            }
+
+            // 바닥과 양옆 벽
+            addWall(-200, area.height, area.width + 400, 200);
+            addWall(-200, -2000, 200, area.height + 2000);
+            addWall(area.width, -2000, 200, area.height + 2000);
+
+            // 큰 글자의 자리 재기
+            const size = parseFloat(getComputedStyle(texts[0]).fontSize);
+            const range = document.createRange();
+            range.selectNodeContents(texts[0]);
+            const lines = Array.from(range.getClientRects()).filter(function (line) { return line.width > size; });
+            if (!lines.length) return;
+            // 올라오는 모션(.up) 중이어도 다 올라온 자리로 계산
+            const lift = new DOMMatrix(getComputedStyle(texts[0]).transform).m42;
+            const wide = Math.max.apply(null, lines.map(function (line) { return line.width; }));
+            const GAP = wideTurn.matches ? 32 : 24;  // 글자와 말풍선 사이 여백
+            const top = lines[0].top - area.top - lift + lines[0].height / 2 - size * .44 - GAP;
+            const bottom = texts[0].getBoundingClientRect().bottom - area.top - lift;
+
+            // 두 줄을 한 덩어리로 보고, 여백까지 더한 크기로 받침 만들기 (휴대폰은 화면 너비로)
+            if (wideTurn.matches) addWall((area.width - wide) / 2 - GAP, top, wide + GAP * 2, bottom - top);
+            else addWall(0, top, area.width, bottom - top);
+
+            const middle = area.width / 2;
+
+            // 말풍선 만들기 (화면 위에서 대기)
+            const bodies = [];
+            chips.forEach(function (chip, i) {
+                const w = chip.offsetWidth;
+                const h = chip.offsetHeight;
+                if (!w) return;  // 휴대폰에서 숨긴 것은 빼기
+                const x = Math.min(area.width - w / 2 - 8, Math.max(w / 2 + 8, middle + spots[i % spots.length] * wide));
+                const body = Matter.Bodies.rectangle(x, -h, w, h, {
+                    angle: (i % 2 ? 1 : -1) * (.06 + (i % 3) * .05),
+                    chamfer: { radius: h * .4 },
+                    friction: .4,
+                    restitution: .16,
+                    density: .002
+                });
+                bodies.push({ chip: chip, body: body, w: w, h: h, time: 300 + bodies.length * 150, on: false });
+            });
+
+            // 1초에 60번씩 계산해서 말풍선에 옮겨 적기
+            const STEP = 1000 / 60;
+            let last = performance.now();
+            let passed = 0;
+            let rest = 0;
+
+            function draw(now) {
+                rest += Math.min(50, now - last);
+                last = now;
+                while (rest >= STEP) {
+                    rest -= STEP;
+                    passed += STEP;
+                    bodies.forEach(function (item) {
+                        if (item.on || passed < item.time) return;
+                        item.on = true;
+                        item.chip.classList.add('on');
+                        Matter.Composite.add(engine.world, item.body);
+                    });
+                    // 글자가 거꾸로 눕지 않게 오뚝이처럼 바로 세우기
+                    bodies.forEach(function (item) {
+                        if (!item.on || item.body.isSleeping) return;
+                        Matter.Body.setAngularVelocity(item.body, item.body.angularVelocity * .98 - Math.sin(item.body.angle) * .003);
+                    });
+                    Matter.Engine.update(engine, STEP);
+                }
+                bodies.forEach(function (item) {
+                    const x = item.body.position.x - item.w / 2;
+                    const y = item.body.position.y - item.h / 2;
+                    item.chip.style.transform = 'translate(' + x + 'px, ' + y + 'px) rotate(' + item.body.angle + 'rad)';
+                });
+                // 모두 멈추면 계산 끝내기
+                const isDone = bodies.every(function (item) { return item.on && item.body.isSleeping; });
+                if (!isDone && passed < 12000) frame = requestAnimationFrame(draw);
+            }
+            frame = requestAnimationFrame(draw);
+        }
+
+        // 화면이 거의 다 넘어왔을 때 시작, 완전히 벗어나면 되돌려 놓기
+        let isPlaying = false;
+        new IntersectionObserver(function (entries) {
+            const ratio = entries[entries.length - 1].intersectionRatio;
+            if (ratio >= .6 && !isPlaying) { isPlaying = true; start(); }
+            if (ratio === 0) { isPlaying = false; stop(); }
+        }, { threshold: [0, .6] }).observe(box);
+
+        // 창 너비가 바뀌면 새 자리에 다시 쌓기
+        let width = window.innerWidth;
+        let timer = 0;
+        window.addEventListener('resize', function () {
+            if (width === window.innerWidth) return;
+            width = window.innerWidth;
+            clearTimeout(timer);
+            timer = setTimeout(function () { if (isPlaying) start(); }, 300);
+        });
+    });
+}
