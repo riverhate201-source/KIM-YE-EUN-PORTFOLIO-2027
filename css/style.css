@@ -10188,3 +10188,17 @@ html {
         text-wrap: balance;
     }
 }
+
+/* 소개: 전화번호 */
+.about-tel {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--title);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 32px;
+}
+
+.about-tel:hover {
+    color: var(--navy);
+}
