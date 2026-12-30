@@ -1,0 +1,339 @@
+:root {
+    --navy: #12235A;
+    --navy-soft: #E3E9F8;
+    --title: #1A1D24;
+    --sub: #595F6B;
+    --line: #D5D9E2;
+    --bg: #F7F8FA;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    background: var(--bg);
+    color: var(--sub);
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+ol {
+    list-style: none;
+}
+
+button {
+    border: 1px solid var(--navy);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+    background: var(--navy);
+    color: #fff;
+}
+
+/* 휴대폰, 태블릿: 위에 한 줄, 아래는 모보가 꽉 차게 */
+.header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 16px;
+    background: var(--navy);
+    color: #fff;
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.header-text {
+    color: #D3DBF5;
+    font-size: 14px;
+}
+
+.header .reset {
+    height: 32px;
+    margin-left: auto;
+    padding: 0 12px;
+    border-color: #fff;
+    background: none;
+    color: #fff;
+    font-size: 14px;
+}
+
+.main {
+    flex: 1;
+    min-height: 0;
+}
+
+.guide,
+.footer {
+    display: none;
+}
+
+.phone,
+.screen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* PC: 왼쪽 설명, 오른쪽 휴대폰 */
+@media (min-width: 900px) {
+
+    /* 화면에는 숨기고 화면 읽기 프로그램에는 남기기 */
+    .header {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .header .reset {
+        display: none;
+    }
+
+    .main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 80px;
+        width: min(1080px, 100% - 96px);
+        margin: 0 auto;
+        padding: 32px 0 16px;
+    }
+
+    .guide {
+        display: block;
+    }
+
+    .title {
+        color: var(--title);
+        font-size: clamp(32px, 3.2vw, 44px);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -.02em;
+    }
+
+    .desc {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+
+    .list {
+        margin-top: 32px;
+        border-top: 1px solid var(--line);
+    }
+
+    .list li {
+        display: flex;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .list span {
+        flex: none;
+        width: 24px;
+        color: var(--navy);
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .list strong {
+        display: block;
+        color: var(--title);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.6;
+    }
+
+    .guide .reset {
+        height: 48px;
+        margin-top: 32px;
+        padding: 0 24px;
+    }
+
+    .phone {
+        width: 416px;
+        height: min(100%, 844px);
+        padding: 12px;
+        border-radius: 48px;
+        background: #14161C;
+        box-shadow: 0 24px 64px rgba(18, 35, 90, .2);
+    }
+
+    .screen {
+        border-radius: 36px;
+        background: #f4f6f8;
+    }
+
+    .footer {
+        display: block;
+        flex: none;
+        width: min(1080px, 100% - 96px);
+        margin: 0 auto;
+        padding: 0 0 16px;
+        font-size: 14px;
+        position: relative;
+        top: -16px;
+    }
+}
+
+/* 포트폴리오로 돌아가기 */
+.back {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.header .back,
+.header .reset {
+    flex: 1;
+    margin-left: 0;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    line-height: 32px;
+}
+
+.header .reset {
+    text-align: right;
+}
+
+@media (min-width: 900px) {
+
+    /* 갤럭시 S20 울트라 화면 (412 x 915) */
+    /* 갤럭시 S20 울트라 화면(412 x 915). 창이 낮으면 demo-page.js가 비율대로 줄임 */
+    .phone {
+        position: relative;
+        width: calc(412px * var(--scale, 1) + 24px);
+        height: calc(var(--screen-h, 915px) * var(--scale, 1) + 24px);
+        padding: 12px;
+        border-radius: 40px;
+        box-shadow: 0 0 0 2px #A9AFBC, 0 0 0 3px #6D7381, 0 32px 56px -16px rgba(18, 35, 90, .28);
+    }
+
+    /* 휴대폰 테두리: 화면을 둥글게 자르지 않고 위에 덮어서, 메뉴가 움직여도 모서리가 깔끔 */
+    .phone::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 12px solid #14161C;
+        border-radius: 40px;
+        pointer-events: none;
+    }
+
+    /* 옆면 버튼 두 개 */
+    .phone::before {
+        content: "";
+        position: absolute;
+        top: 160px;
+        right: -6px;
+        width: 4px;
+        height: 152px;
+        border-radius: 0 4px 4px 0;
+        background: linear-gradient(#8A909E 88px, transparent 88px 104px, #8A909E 104px);
+    }
+
+    .screen {
+        width: 412px;
+        height: var(--screen-h, 915px);
+        background: #F4F6F8;
+        transform: scale(var(--scale, 1));
+        transform-origin: 0 0;
+    }
+
+    .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    .guide .back,
+    .guide .reset {
+        height: 48px;
+        margin-top: 0;
+        padding: 0 24px;
+        border: 1px solid var(--navy);
+        border-radius: 4px;
+        line-height: 46px;
+    }
+
+    .guide .back {
+        background: var(--navy);
+        color: #fff;
+    }
+
+    .guide .back:hover,
+    .guide .back:focus-visible {
+        background: #0C1840;
+    }
+
+    .header .back {
+        display: none;
+    }
+}
+
+/* PC 목업: 밝은 벽과 책상, 휴대폰을 세워 둔 받침대 */
+@media (min-width: 900px) {
+    body {
+        --desk: 88px;
+        background: linear-gradient(#DDE2EC, #EEF1F6) bottom / 100% var(--desk) no-repeat, radial-gradient(60% 80% at 72% 40%, #fff, transparent), #F1F3F8;
+    }
+
+    .main {
+        padding-bottom: 32px;
+    }
+
+    .dock {
+        position: absolute;
+        top: calc(100% - 8px);
+        left: 50%;
+        z-index: 1;
+        width: 208px;
+        height: 24px;
+        transform: translateX(-50%);
+        border-radius: 8px 8px 12px 12px;
+        background: linear-gradient(#F9FAFC, #C3C9D6 72%, #A3AABA);
+        box-shadow: inset 0 1px 0 #fff, 0 8px 12px -4px rgba(18, 35, 90, .32);
+    }
+
+    /* 책상에 닿는 그림자 */
+    .dock::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: -72px;
+        z-index: -1;
+        width: 352px;
+        height: 24px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(18, 35, 90, .28), transparent);
+    }
+}

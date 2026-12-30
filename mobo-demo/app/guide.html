@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>모보 사용 가이드 · 모보</title>
+
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="stylesheet" href="./css/reset.css">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/mobo-onboarding.css">
+    <link rel="stylesheet" href="./css/guide.css">
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body class="mobo-guide">
+    <header class="header mobo-guide-header">
+        <a class="mobo-guide-back" href="./index.html" aria-label="모보 홈으로 돌아가기">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+        </a>
+
+        <h1 class="platform-header">
+            <a href="./guide.html">모보 사용 가이드</a>
+        </h1>
+    </header>
+
+    <main class="webtoon-container">
+
+        <div class="topics">
+
+            <details name="mobo-guide" id="mobo-update-guide">
+                <summary>
+                    모보, 이렇게 달라졌어요!
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </summary>
+
+                <p>
+                    기존에 등록한 작품과 재화, 정산 기록은
+                    그대로 이어서 이용하실 수 있어요.
+                    더욱 편리해진 모보의 새로운 기능을 확인해 보세요.
+                </p>
+
+                <p>
+                    <strong>01. 더욱 편리해진 작품 관리</strong><br>
+                    연재 일정과 정기 휴재, 복귀 일정을
+                    더욱 세부적으로 관리할 수 있어요.
+                    작품 추가 및 수정 화면도 새롭게 개선되었어요.
+                </p>
+
+                <p>
+                    <strong>02. 작품 정렬 및 모아보기</strong><br>
+                    플랫폼별 작품 정렬과 요일별 순서를 설정하고,
+                    휴재·완결 작품을 따로 확인할 수 있어요.
+                </p>
+
+                <p>
+                    <strong>03. 편리해진 재화 관리와 계산기</strong><br>
+                    빠른 차감부터 정주행 계산,
+                    여러 작품의 필요 재화를 합산하는 누적 계산까지
+                    이용할 수 있어요.
+                </p>
+
+                <p>
+                    <strong>04. 자동 알림 설정</strong><br>
+                    연재 일정, 재화 소멸, 미출석 알림을
+                    원하는 항목만 선택해서 받아볼 수 있어요.
+                    메뉴의 알림 설정에서 활성화해 주세요.
+                </p>
+
+                <p>
+                    <strong>05. 오랜만에 모보를 방문했다면</strong><br>
+                    장기간 접속하지 않았을 때 밀린 정산을
+                    확인하거나 건너뛸 수 있어요.
+                </p>
+
+                <p>
+                    <strong>06. 더욱 편리해진 사용 가이드</strong><br>
+                    작품 등록부터 재화 관리, 백업과 복구까지
+                    기본 튜토리얼을 통해 직접 연습할 수 있어요.
+                </p>
+
+                <p>
+                    앞으로도 모보와 함께 즐거운 감상 시간 보내세요!
+                </p>
+            </details>
+
+
+            <details name="mobo-guide">
+
+                <summary>
+                    매주 · 10일 · 격주 연재 등록하기
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </summary>
+
+                <div class="guide-path">
+                    작품 추가·수정 → 연재 일정
+                </div>
+
+                <section class="guide-section">
+                    <h3>매주 연재</h3>
+                    <p>
+                        작품이 연재되는 요일을 선택해 주세요.
+                        여러 요일에 연재되는 작품이라면
+                        해당 요일을 모두 선택할 수 있어요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 매주 월요일, 목요일 연재
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>10일 연재</h3>
+                    <p>
+                        작품의 연재 날짜를 입력해 주세요.
+                        첫 날짜를 기준으로 나머지 연재 날짜를 추천해 드려요.
+                        실제 작품의 연재 일정에 맞게 설정해 주세요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 매월 3일, 13일, 23일 연재
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>격주 연재</h3>
+                    <p>
+                        작품이 가장 최근에 연재된 날짜를 선택해 주세요.
+                        이후 연재일은 2주 간격으로 계산돼요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 12월 1일 연재 → 12월 15일 연재
+                    </span>
+                </section>
+
+            </details>
+
+
+            <details name="mobo-guide">
+
+                <summary>
+                    정기 휴재와 복귀 일정 설정하기
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </summary>
+
+                <div class="guide-path">
+                    작품 수정 → 작품 상태 및 휴재 설정
+                </div>
+
+                <section class="guide-section">
+                    <h3>정기적으로 휴재하는 작품</h3>
+                    <p>
+                        작품 상태를 '연재 중'으로 유지하고
+                        '정기 휴재 설정'에서 작품의 연재 주기에 맞는
+                        휴재 유형을 선택해 주세요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 4연 1휴는 네 번 연재하고
+                        한 번 쉬는 주기예요.
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>매월 특정 주에 휴재하는 작품</h3>
+                    <p>
+                        '매월 특정 주 휴재'를 선택한 후
+                        작품이 쉬어가는 주차를 설정해 주세요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 매월 2주차 휴재
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>장기 휴재 중인 작품</h3>
+                    <p>
+                        작품 상태를 '휴재'로 변경해 주세요.
+                        복귀 날짜가 공개되었다면 '복귀 일정'에서 설정하고,
+                        아직 정해지지 않았다면 미정 상태로 관리할 수 있어요.
+                    </p>
+                </section>
+
+            </details>
+
+
+            <details name="mobo-guide">
+
+                <summary>
+                    차감하기와 누적 담기
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </summary>
+
+                <div class="guide-path">
+                    메뉴 → 정주행 계산기 · 빠른 차감
+                </div>
+
+                <section class="guide-section">
+                    <h3>빠른 차감</h3>
+                    <p>
+                        작품을 따로 등록하지 않고 사용한 재화만
+                        간편하게 기록할 수 있는 기능이에요.
+                        완결 작품을 한꺼번에 구매하거나 단편 작품을
+                        구매할 때 유용해요.
+                        플랫폼과 사용 금액을 입력한 후
+                        '차감하고 기록하기'를 눌러주세요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 완결 작품을 구매하는 데 사용한
+                        60코인을 작품 등록 없이 차감하고 기록하기
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>정주행 계산</h3>
+                    <p>
+                        작품의 총 화수, 현재 감상 진도,
+                        1화당 필요한 재화를 입력해 주세요.
+                        남은 회차를 감상하는 데 필요한 재화를
+                        미리 계산할 수 있어요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 남은 10화 × 3코인 = 30코인
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>여러 작품 누적 계산</h3>
+                    <p>
+                        여러 작품에 필요한 재화를 한꺼번에
+                        계산하고 싶다면 '+ 누적 담기'를 이용해 주세요.
+                        누적 계산 화면에서 담아 둔 내역을 확인하고
+                        필요한 항목을 선택할 수 있어요.
+                    </p>
+                    <span class="guide-example">
+                        예시 · 작품 A 12코인 + 작품 B 18코인
+                        = 총 30코인
+                    </span>
+                </section>
+
+                <p class="guide-note">
+                    누적 담기만으로는 실제 지갑 잔액이 차감되지 않아요.
+                </p>
+
+            </details>
+
+
+            <details name="mobo-guide">
+
+                <summary>
+                    모보 기록 백업하고 복구하기
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </summary>
+
+                <div class="guide-path">
+                    메뉴 → 기록 및 도움말
+                </div>
+
+                <section class="guide-section">
+                    <h3>백업하기</h3>
+                    <p>
+                        1. 기존 기기에서 '백업'을 눌러주세요.<br>
+                        2. 다운로드된 백업 파일을 안전한 곳에 보관해 주세요.<br>
+                        3. 기기를 변경한다면 해당 파일을 새 기기로 옮겨주세요.
+                    </p>
+                    <span class="guide-example">
+                        파일명 예시 · mobo_backup_20261207.txt
+                    </span>
+                </section>
+
+                <section class="guide-section">
+                    <h3>복구하기</h3>
+                    <p>
+                        1. 기록을 복구할 기기에서 모보를 열어주세요.<br>
+                        2. 메뉴의 '복구'를 눌러주세요.<br>
+                        3. 보관해 둔 백업 파일을 선택해 주세요.<br>
+                        4. 복구 완료 안내가 나타날 때까지 기다려 주세요.
+                    </p>
+                </section>
+
+                <p class="guide-note">
+                    복구하면 기존 기록이 백업 시점의 기록으로 바뀌어요.
+                    현재 기록도 보관하고 싶다면 복구하기 전에
+                    먼저 백업해 주세요.
+                </p>
+
+                <p class="guide-note">
+                    모보의 기록은 기기 간 자동으로 동기화되지 않으므로
+                    주기적으로 백업하는 것을 권장해요.
+                </p>
+
+            </details>
+
+        </div>
+
+        <a class="save-btn tutorial" href="./index.html?moboTour=1&amp;from=guide">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span id="tour-label">기본 튜토리얼 보기</span>
+        </a>
+
+        <div class="mobo-guide-test-area">
+
+            <a href="./index.html?moboGuideTest=1" class="mobo-guide-test-btn">
+
+                <i data-lucide="rotate-ccw"></i>
+                모든 가이드 초기화
+
+            </a>
+
+            <p>작품 및 재화 기록은 유지됩니다.</p>
+
+        </div>
+    </main>
+
+    <div class="guide-more-area">
+        <a class="guide-more-link"
+            href="https://www.postype.com/@s-euni-0312/post/21970160?utm_source=link&utm_medium=social&utm_content=if_sh_al&utm_campaign=post"
+            target="_blank" rel="noopener noreferrer">
+
+            <span>포스타입에서 더 자세히 알아보기</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+
+        </a>
+    </div>
+
+    <script>
+        /* 가이드에서 기존 모보 화면으로 돌아가기 */
+
+        document.querySelector('.mobo-guide-back')
+            ?.addEventListener('click', event => {
+
+                if (!document.referrer) return;
+
+                const previous = new URL(document.referrer);
+                const home = new URL('./index.html', location.href);
+                const root = new URL('./', location.href);
+
+                const fromMobo =
+                    previous.origin === location.origin &&
+                    (
+                        previous.pathname === home.pathname ||
+                        previous.pathname === root.pathname
+                    );
+
+                if (fromMobo && history.length > 1) {
+                    event.preventDefault();
+                    history.back();
+                }
+
+            });
+        const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+
+        function syncGuide() {
+            let theme, progress;
+            try {
+                theme = localStorage.getItem('theme');
+                progress = JSON.parse(localStorage.getItem('moboTourProgressV1'));
+            } catch { }
+            const dark = theme === 'dark' || (theme !== 'light' && systemTheme.matches);
+            document.body.classList.toggle('dark-mode', dark);
+            const completed =
+                localStorage.getItem('moboTourCompletedV1') === '1';
+
+            const hasProgress =
+                progress?.version === 1 &&
+                typeof progress.phase === 'string';
+
+            document.getElementById('tour-label').textContent =
+                hasProgress
+                    ? '기본 튜토리얼 이어하기'
+                    : completed
+                        ? '기본 튜토리얼 다시 보기'
+                        : '기본 튜토리얼 시작하기';
+        }
+
+        syncGuide();
+        systemTheme.addEventListener('change', syncGuide);
+        window.addEventListener('pageshow', syncGuide);
+        window.addEventListener('storage', syncGuide);
+        document.addEventListener('DOMContentLoaded', () => window.lucide?.createIcons());
+
+
+        // 모보 사용 가이드 아코디언
+        const guideTopics = [
+            ...document.querySelectorAll('.topics > details')
+        ];
+
+        const guideMotion = {
+            duration: 280,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+        };
+
+        const guideItems = guideTopics.map(details => {
+
+            const summary = details.querySelector('summary');
+
+            // 브라우저의 즉시 닫힘 대신 공통 애니메이션 사용
+            details.removeAttribute('name');
+
+            const content = document.createElement('div');
+            content.className = 'guide-detail-body';
+
+            // 기존 글과 이미지 요소를 그대로 유지
+            while (summary.nextSibling) {
+                content.appendChild(summary.nextSibling);
+            }
+
+            details.appendChild(content);
+
+            return {
+                details,
+                summary,
+                content,
+                expanded: details.open,
+                animation: null
+            };
+        });
+
+        function setGuideTopicOpen(item, open) {
+
+            if (item.expanded === open) return;
+
+            const { details, content } = item;
+
+            const startHeight = details.open
+                ? content.getBoundingClientRect().height
+                : 0;
+
+            item.animation?.cancel();
+            item.animation = null;
+            item.expanded = open;
+
+            details.classList.toggle(
+                'is-guide-closing', !open
+            );
+
+            if (open) {
+                details.open = true;
+            }
+
+            const endHeight = open
+                ? content.getBoundingClientRect().height
+                : 0;
+
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            if (
+                reducedMotion ||
+                typeof content.animate !== 'function' ||
+                Math.abs(startHeight - endHeight) < 1
+            ) {
+                details.open = open;
+                content.style.overflow = '';
+                details.classList.remove('is-guide-closing');
+                return;
+            }
+
+            content.style.overflow = 'hidden';
+
+            const animation = content.animate(
+                [
+                    { height: `${startHeight}px` },
+                    { height: `${endHeight}px` }
+                ],
+                {
+                    ...guideMotion,
+                    fill: 'both'
+                }
+            );
+
+            item.animation = animation;
+
+            animation.onfinish = () => {
+
+                if (item.animation !== animation) return;
+
+                details.open = open;
+
+                animation.cancel();
+                item.animation = null;
+
+                content.style.overflow = '';
+
+                details.classList.remove(
+                    'is-guide-closing'
+                );
+            };
+        }
+
+        guideItems.forEach(item => {
+
+            item.summary.addEventListener('click', event => {
+
+                event.preventDefault();
+
+                const nextOpen = !item.expanded;
+
+                if (nextOpen) {
+                    guideItems.forEach(other => {
+                        if (other !== item) {
+                            setGuideTopicOpen(other, false);
+                        }
+                    });
+                }
+
+                setGuideTopicOpen(item, nextOpen);
+            });
+        });
+
+        // 업데이트 공지에서 가이드로 이동한 경우
+        if (location.hash === '#mobo-update-guide') {
+
+            const updateItem = guideItems.find(
+                item => item.details.id === 'mobo-update-guide'
+            );
+
+            if (updateItem) {
+                guideItems.forEach(item => {
+                    setGuideTopicOpen(
+                        item,
+                        item === updateItem
+                    );
+                });
+            }
+        }
+
+    </script>
+</body>
+
+</html>
