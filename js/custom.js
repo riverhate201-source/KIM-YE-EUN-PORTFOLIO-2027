@@ -179,6 +179,16 @@ if (header.length && pageItems.length) {
         let now = 0;
         stops.forEach(function (stop, i) { if (stop <= y + 4) now = i; });
 
+
+        // 채팅 장면: 휠 한 번에 질문, 또 한 번에 답, 그다음에 넘어감
+        const scenes = document.querySelectorAll('.think:not(.end)');
+        if (direction > 0 && scenes.length && Math.abs(scenes[0].getBoundingClientRect().top - header[0].offsetHeight) < view / 2) {
+            scenes[0].classList.add(scenes[0].classList.contains('done') ? 'end' : 'done');
+            moving = true;
+            setTimeout(function () { moving = false; }, 900);  // 문장을 읽을 틈
+            return;
+        }
+
         if (direction > 0) {
             if (now === stops.length - 1) return;
             // 화면보다 긴 영역은 끝까지 보여준 다음에 넘어감
@@ -286,7 +296,7 @@ if (statNums.length) {
 const longPages = document.querySelectorAll('.long-page');
 
 if (longPages.length) {
-    const FAST = 1100;  // 마우스를 올렸을 때 속도 (1초에 움직이는 px)
+    const FAST = 400;  // 마우스를 올렸을 때 속도 (1초에 움직이는 px)
     const SLOW = 40;    // 가만히 둘 때 속도
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -422,18 +432,43 @@ if (movies.length) {
         const btn = movie.querySelectorAll('.movie-play');
         if (!video.length || !btn.length) return;
 
+        const hall = movie.closest('.scene');
+        let timer = 0;
+
+        // 재생: 화면이 까매지고 상영관 불이 꺼진 다음 영상 시작
         btn[0].addEventListener('click', function () {
-            movie.classList.add('playing');
-            video[0].controls = true;
-            video[0].play();
-            video[0].focus();
+            clearTimeout(timer);
+            movie.classList.add('playing', 'black');
+            if (hall) hall.classList.add('dark');
+            video[0].preload = 'auto';
+            video[0].load();
+
+            timer = setTimeout(function () {
+                video[0].controls = true;
+                video[0].focus();
+                video[0].play().catch(function () { movie.classList.remove('black'); });
+            }, 1600);
         });
 
-        // 끝나면 처음 커버로 되돌리기
+        // 영상이 나오면 화면이 켜지고, 그 빛이 좌석에 비침
+        video[0].addEventListener('playing', function () {
+            movie.classList.remove('black');
+            if (hall) hall.classList.add('glow');
+        });
+
+        // 끝나면 화면과 빛이 천천히 꺼지고, 다 꺼진 뒤에 커버로 바꾼 다음 불을 켬
         video[0].addEventListener('ended', function () {
-            movie.classList.remove('playing');
+            movie.classList.add('black');
             video[0].controls = false;
-            video[0].load();
+            if (hall) hall.classList.remove('glow');
+
+            timer = setTimeout(function () {
+                video[0].load();
+                timer = setTimeout(function () {
+                    movie.classList.remove('playing', 'black');
+                    if (hall) hall.classList.remove('dark');
+                }, 400);
+            }, 1300);
         });
     });
 }
@@ -622,9 +657,23 @@ if (photoLinks.length && 'HTMLDialogElement' in window) {
         }
     });
 
-    // 닫기: × 버튼, 바깥 누르기 (Esc는 브라우저가 닫아 줌)
-    viewer.querySelector('.viewer-close').addEventListener('click', function () { viewer.close(); });
-    viewBox.addEventListener('click', function (e) { if (e.target === viewBox) viewer.close(); });
+    // 닫기: 사라지는 모션(.closing)이 끝난 다음 창을 닫음
+    function closeViewer() {
+        if (viewer.classList.contains('closing')) return;
+        viewer.classList.add('closing');
+        setTimeout(function () {
+            viewer.close();
+            viewer.classList.remove('closing');
+        }, 320);
+    }
+
+    // × 버튼, 바깥 누르기, Esc 모두 같은 모션으로 닫기
+    viewer.querySelector('.viewer-close').addEventListener('click', closeViewer);
+    viewBox.addEventListener('click', function (e) { if (e.target === viewBox) closeViewer(); });
+    viewer.addEventListener('cancel', function (e) {
+        e.preventDefault();
+        closeViewer();
+    });
 
     // 창이 열려 있을 때는 뒤쪽 페이지가 넘어가지 않게
     viewer.addEventListener('wheel', function (e) {
@@ -692,9 +741,9 @@ if (tapPhones.length) {
             screen.classList.add('point');
             later(function () { screen.classList.add('press'); }, 480);
             later(function () { screen.classList.remove('press', 'point'); screen.classList.add('run', 'open'); }, 680);
-            later(function () { screen.classList.remove('open'); }, 2900);
-            later(function () { screen.classList.remove('run'); }, 3480);
-            later(tapNext, 3560);
+            later(function () { screen.classList.remove('open'); }, 3000);
+            later(function () { screen.classList.remove('run'); }, 3620);
+            later(tapNext, 3800);
         }
 
         function stop() {
@@ -835,7 +884,7 @@ if (hallLights.length) {
             requestAnimationFrame(follow);
         }
         video[0].addEventListener('playing', function () { if (!calmLight.matches) requestAnimationFrame(follow); });
-        video[0].addEventListener('ended', paintCover);
+
     });
 }
 
@@ -892,53 +941,39 @@ if (fixGroups.length) {
 }
 
 /* =========================
-   21. 모보: 고민 말풍선이 쌓였다가 흐려지고, 해결로 넘어가기 (.think)
+   21. 모보: 고민 말풍선 → 질문 → 답, 휠을 굴릴 때마다 한 단계씩 (.think)
 ========================= */
 const thinkBoxes = document.querySelectorAll('.think');
 
 if (thinkBoxes.length) {
     const calmThink = window.matchMedia('(prefers-reduced-motion: reduce)');
     const wideThink = window.matchMedia('(min-width: 900px)');
-    const autoNext = true;   // 저절로 넘어가지 않게 하려면 false
-    const readTime = 6700;   // 문장이 뜬 뒤 기다리는 시간 (1000 = 1초)
 
     thinkBoxes.forEach(function (box) {
         const bubbles = box.querySelectorAll('.think-list li');
         if (!bubbles.length || !('IntersectionObserver' in window) || calmThink.matches) {
-            box.classList.add('done');
+            box.classList.add('done', 'end');
             return;
         }
-        let isSeen = false;
-        let isTouched = false;   // 기다리는 동안 직접 움직였는지
 
         // 뜨는 순서를 섞기
         const order = Array.from(bubbles).sort(function () { return Math.random() - .5; });
-        order.forEach(function (bubble, i) { bubble.style.setProperty('--d', (.2 + i * .24) + 's'); });
-
-        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (name) {
-            window.addEventListener(name, function (e) { if (e.isTrusted) isTouched = true; }, { passive: true });
-        });
+        order.forEach(function (bubble, i) { bubble.style.setProperty('--d', (.2 + i * .1) + 's'); });
 
         function start() {
             box.classList.add('go');
-            isTouched = false;
-            const endTime = 200 + bubbles.length * 240 + 900;
+            const endTime = 200 + bubbles.length * 100 + 500;
 
-            // 다 쌓이면 흐려지고 문장이 뜸
+            // 다 쌓이면 저절로 흐려지고 질문이 나옴. 답은 PC에서는 휠로, 휴대폰에서는 저절로
             setTimeout(function () {
                 box.classList.add('done');
-                if (!autoNext || !wideThink.matches) return;
-                setTimeout(function () {
-                    // 아직 이 화면을 보고 있고, 직접 움직이지 않았을 때만 한 번 넘기기
-                    if (!isSeen || isTouched) return;
-                    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true, cancelable: true }));
-                }, readTime);
-            }, endTime);
+                if (wideThink.matches) return;
+                setTimeout(function () { box.classList.add('end'); }, 2000);
+            }, endTime + 300);
         }
 
         new IntersectionObserver(function (entries) {
-            isSeen = entries[entries.length - 1].isIntersecting;
-            if (isSeen && !box.classList.contains('go')) start();
+            if (entries[entries.length - 1].isIntersecting && !box.classList.contains('go')) start();
         }, { threshold: 0.6 }).observe(box);
     });
 }
@@ -973,3 +1008,220 @@ if (dizzyBoxes.length) {
         }, { threshold: 0.4 }).observe(box);
     });
 }
+
+/* =========================
+   23. 모닝글로리 문제 1: 여섯 개의 문 앞에서 헤매는 커서 (.doors)
+========================= */
+const doorBoxes = document.querySelectorAll('.doors');
+
+if (doorBoxes.length && 'IntersectionObserver' in window) {
+    const calmDoors = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // 문 여섯 개의 자리 (그림에서 왼쪽, 위, 높이 %)
+    const doorPlaces = [
+        [2.2, 14.1, 36.9], [50.9, 14.1, 36.9],
+        [2.2, 53, 20.5], [50.9, 53, 20.5],
+        [2.2, 75.6, 20.5], [50.9, 75.6, 20.5]
+    ];
+
+    doorBoxes.forEach(function (box) {
+        const windows = box.querySelectorAll('.doors-win');
+        const thinks = box.querySelectorAll('li');
+        if (!windows.length || thinks.length !== doorPlaces.length) return;
+        let timer = 0;
+
+        // 문 하나를 기웃거리고 생각 하나 띄우기. 여섯 개가 다 차면 잠시 뒤 처음부터
+        function lookAt(index) {
+            if (index === thinks.length) {
+                timer = setTimeout(function () {
+                    thinks.forEach(function (think) { think.classList.remove('on'); });
+                    timer = setTimeout(function () { lookAt(0); }, 480);
+                }, 3600);
+                return;
+            }
+            windows[0].style.setProperty('--l', doorPlaces[index][0] + '%');
+            windows[0].style.setProperty('--t', doorPlaces[index][1] + '%');
+            windows[0].style.setProperty('--h', doorPlaces[index][2] + '%');
+            timer = setTimeout(function () {
+                thinks[index].classList.add('on');
+                timer = setTimeout(function () { lookAt(index + 1); }, 640);
+            }, 440);
+        }
+
+        // 화면에 보일 때만
+        new IntersectionObserver(function (entries) {
+            clearTimeout(timer);
+            if (calmDoors.matches) return;
+            thinks.forEach(function (think) { think.classList.remove('on'); });
+            if (entries[entries.length - 1].isIntersecting) timer = setTimeout(function () { lookAt(0); }, 600);
+        }, { threshold: 0.4 }).observe(box);
+    });
+}
+
+/* =========================
+   25. 모닝글로리 메뉴: 기존 메뉴가 새 메뉴 자리로 (.menu-move)
+   (24번은 CSS 모션으로 바뀌어서 지움)
+========================= */
+const menuBoxes = document.querySelectorAll('.menu-move');
+
+if (menuBoxes.length) {
+    const calmMenu = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    menuBoxes.forEach(function (box) {
+        const olds = box.querySelectorAll('.menu-old p, .menu-old ul li');
+        const goals = Array.from(box.querySelectorAll('.ia-name, .ia ul li'));
+        const btns = box.querySelectorAll('.menu-btns button');
+        box.classList.add('go');
+        if (!olds.length || !goals.length || !btns.length) return;
+        let timer = 0;
+
+        // 화면 모션의 영향을 받지 않게 offset으로 자리 계산
+        function spot(el) {
+            let x = 0;
+            let y = 0;
+            while (el && el !== box) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+            return [x, y];
+        }
+
+        // 기존 글자마다 새 자리까지의 거리 계산
+        function measure() {
+            const taken = [];
+            olds.forEach(function (item, i) {
+                item.style.setProperty('--wait', (i % 7) * 0.02 + 's');
+                const goal = goals.find(function (el) { return el.textContent.trim() === item.dataset.to; });
+                if (!goal) return;
+                // 같은 자리로 모이는 글자는 첫 번째만 끝까지 보이고, 나머지는 가는 길에 사라짐
+                item.style.setProperty('--hide', taken.includes(goal) ? '.12s' : '.52s');
+                taken.push(goal);
+                const from = spot(item);
+                const to = spot(goal);
+                const isName = goal.classList.contains('ia-name');
+                const pad = item.tagName === 'P' ? 12 : 16;
+                item.style.setProperty('--x', (to[0] + (isName ? 21 : 24) - from[0] - pad) + 'px');
+                item.style.setProperty('--y', (to[1] + goal.offsetHeight / 2 - from[1] - item.offsetHeight / 2) + 'px');
+            });
+        }
+
+        function show(view) {
+            clearTimeout(timer);
+            btns.forEach(function (btn) { btn.classList.toggle('on', btn.dataset.view === view); });
+            box.classList.toggle('go', view === 'new');
+        }
+
+        btns.forEach(function (btn) { btn.addEventListener('click', function () { show(btn.dataset.view); }); });
+        measure();
+        window.addEventListener('load', measure);
+        window.addEventListener('resize', measure);
+
+        if (!('IntersectionObserver' in window) || calmMenu.matches) return;
+
+        // 모션 없이 바로 기존 메뉴로 되돌려 놓기
+        function reset() {
+            box.classList.add('still');
+            show('old');
+            void box.offsetWidth;  // 모션 꺼진 상태를 먼저 적용
+            box.classList.remove('still');
+        }
+        reset();
+
+        // 화면에 오면 기존 메뉴를 보여주다가 새 메뉴로, 화면을 벗어나면 미리 되돌려 놓기
+        new IntersectionObserver(function (entries) {
+            const ratio = entries[entries.length - 1].intersectionRatio;
+            if (ratio >= 0.4) {
+                measure();
+                clearTimeout(timer);
+                timer = setTimeout(function () { show('new'); }, 1200);
+            } else if (ratio === 0) {
+                reset();
+            }
+        }, { threshold: [0, 0.4] }).observe(box);
+    });
+}
+
+/* =========================
+   26. 모보 개선: 멈춘 사람이 한 명씩 웃게 (.helps)
+========================= */
+const helpBoxes = document.querySelectorAll('.helps');
+
+if (helpBoxes.length && 'IntersectionObserver' in window) {
+    const calmHelp = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wideHelp = window.matchMedia('(min-width: 900px)');
+
+    helpBoxes.forEach(function (box) {
+        const cards = box.querySelectorAll('li');
+        const btns = box.querySelectorAll('.help-who');
+        if (!cards.length || btns.length !== cards.length) return;
+        let timers = [];
+
+        function stop() {
+            timers.forEach(clearTimeout);
+            timers = [];
+        }
+
+        // 한 사람 차례: 오른쪽 화면을 바꾸고, 잠시 뒤 해결
+        function turn(index, delay) {
+            cards.forEach(function (card) { card.classList.remove('on'); });
+            void box.offsetWidth;  // 선을 처음부터 채우기
+            cards[index].classList.add('on');
+            cards[index].classList.remove('later');
+            cards[index].classList.add('wait');
+            timers.push(setTimeout(function () { cards[index].classList.remove('wait'); }, delay));
+        }
+
+        // 처음 모습: 모두 고민하는 중
+        function reset() {
+            cards.forEach(function (card, i) {
+                card.classList.add('wait');
+                card.classList.toggle('on', i === 0);
+                card.classList.toggle('later', i > 0);
+            });
+        }
+
+        // 한 사람에 6초씩, 세 명이 끝나면 처음부터 다시
+        function play(index) {
+            stop();
+            if (index === 0) reset();
+            turn(index, 900);
+            timers.push(setTimeout(function () { play((index + 1) % cards.length); }, 4400));
+        }
+
+        // 사람을 누르면 그 사람부터 이어서 보기
+        btns.forEach(function (btn, index) {
+            btn.addEventListener('click', function () {
+                if (!wideHelp.matches) return;
+                stop();
+                cards.forEach(function (card, i) {
+                    if (i < index) card.classList.remove('wait', 'later');
+                    card.classList.remove('on');
+                });
+                void box.offsetWidth;  // 선을 처음부터 다시 채우기
+                if (calmHelp.matches) turn(index, 0);
+                else play(index);
+            });
+        });
+
+        if (calmHelp.matches) return;
+
+        // PC: 화면에 오면 차례로
+        new IntersectionObserver(function (entries) {
+            if (!wideHelp.matches) return;
+            stop();
+            if (entries[entries.length - 1].isIntersecting) play(0);
+            else reset();
+        }, { threshold: 0.4 }).observe(box);
+
+        // 휴대폰: 카드가 화면에 들어올 때마다 그 카드만
+        cards.forEach(function (card) {
+            let timer = 0;
+            new IntersectionObserver(function (entries) {
+                if (wideHelp.matches) return;
+                clearTimeout(timer);
+                card.classList.remove('later');
+                card.classList.add('wait');
+                if (entries[entries.length - 1].isIntersecting) {
+                    timer = setTimeout(function () { card.classList.remove('wait'); }, 1600);
+                }
+            }, { threshold: 0.3 }).observe(card);
+        });
+    });
+}
+
