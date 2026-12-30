@@ -1057,14 +1057,7 @@ if (doorBoxes.length && 'IntersectionObserver' in window) {
 
         // 문 하나를 기웃거리고 생각 하나 띄우기. 여섯 개가 다 차면 잠시 뒤 처음부터
         function lookAt(index) {
-            // 지우는 부분
-            if (index === thinks.length) {
-                timer = setTimeout(function () {
-                    thinks.forEach(function (think) { think.classList.remove('on'); });
-                    timer = setTimeout(function () { lookAt(0); }, 480);
-                }, 3600);
-                return;
-            }
+            if (index === thinks.length) return;
             windows[0].style.setProperty('--l', doorPlaces[index][0] + '%');
             windows[0].style.setProperty('--t', doorPlaces[index][1] + '%');
             windows[0].style.setProperty('--h', doorPlaces[index][2] + '%');
